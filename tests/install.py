@@ -6,6 +6,7 @@ import os
 import pty
 import re
 import select
+import signal
 import subprocess
 import tempfile
 import time
@@ -25,6 +26,7 @@ class Person:
         self.pid, self.tty = pty.fork()
         if self.pid == 0:
             os.chdir(home)
+            signal.signal(signal.SIGINT, signal.SIG_DFL)  # what check.sh starts in the background is deaf to Ctrl+C
             os.execve("/bin/bash", ["bash", "-c", command], env)
 
     def wait(self, words, seconds=15):
