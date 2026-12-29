@@ -44,7 +44,7 @@ Add a line to a file in `catalogue/`, or a new file for a new shelf (`90-garden.
     tools/gather.py          # its icon, and what people think of it
     tests/check.sh           # says what is missing
 
-A tool also has `word` (what you type), `try` (what *Try it* runs) and, if it wants to live in the shell, a `hook`:
+A tool also has `word` (what you type; `program` if that is called something else), `try` (what *Try it* runs) and, if it wants to live in the shell, a `hook`:
 `{ "about": "The word z", "sh": "eval \"$(zoxide init bash)\"", "auto": true }`. With `auto` it is on once it is installed.
 Its picture is a line in `tools/samples.py`, which runs the tool for real in a box with an invented home folder.
 

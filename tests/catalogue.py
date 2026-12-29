@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
-KNOWN = {"pkg", "name", "hint", "why", "mind", "closed", "picture", "word", "try", "hook"}
+KNOWN = {"pkg", "name", "hint", "why", "mind", "closed", "picture", "word", "program", "try", "hook"}
 bad = []
 
 

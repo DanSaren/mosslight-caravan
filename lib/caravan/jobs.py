@@ -221,13 +221,13 @@ def reason(code, said, op="install"):
         return "Nobody gave the password, so nothing was changed.", ""
     if op == "remove" and any("target not found" in t for t in said):
         return "It is not installed any more.", ""
-    if code == 127 and not os.path.exists(HAND):
-        return REASONS[-1][1:]
     text = "\n".join(said)
     for pattern, words, cure in REASONS:
         m = re.search(pattern, text)
         if m:
             return words.format(*m.groups()), cure
+    if code == 127 and not os.path.exists(HAND):
+        return REASONS[-1][1:]
     errors = [t.removeprefix("error: ") for t in said if t.startswith("error:")]
     return (errors[-1].capitalize() if errors else "Pacman gave up without saying why."), ""
 

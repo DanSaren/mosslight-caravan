@@ -117,6 +117,8 @@ class Hooks(unittest.TestCase):
         self.assertTrue(hooks.on("zoxide"))
         r = subprocess.run(["bash", "-n", hooks.path("zoxide")])
         self.assertEqual(r.returncode, 0)
+        with open(hooks.path("zoxide")) as f:
+            self.assertIn("command -v zoxide", f.read())  # the program, and not the word it brings
         jobs.ask("remove", "zoxide")
         self.assertFalse(hooks.on("zoxide"))
         jobs.ask("install", "starship")  # changes the prompt, so only when asked for

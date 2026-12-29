@@ -25,7 +25,7 @@ def put(pkg, wanted=True):
         os.makedirs(HOOKS, exist_ok=True)
         with open(path(pkg), "w") as f:
             f.write(f"# {w['name']}, from the Caravan: {w['hook']['about']}\n"
-                    f"if command -v {shlex.quote(w['word'])} > /dev/null; then\n  {w['hook']['sh']}\nfi\n")
+                    f"if command -v {shlex.quote(w.get('program', w['word']))} > /dev/null; then\n  {w['hook']['sh']}\nfi\n")
     elif on(pkg):
         os.remove(path(pkg))
 

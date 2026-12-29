@@ -7,7 +7,7 @@
     { "pkg": "starship", "name": "Starship", "hint": "A prompt that knows where you are", "word": "starship",
       "why": "Git, languages and running time in one line, fast, and the same in every shell.",
       "mind": "Takes the place of the Mosslight prompts for as long as it is on.",
-      "hook": { "about": "Use it as the prompt", "sh": "eval \"$(starship init bash)\"" } },
+      "hook": { "about": "Use it as the prompt", "sh": "ML_PROMPT=0; eval \"$(starship init bash)\"" } },
     { "pkg": "fish", "name": "fish", "hint": "A shell that finishes your sentences", "word": "fish",
       "why": "Suggests as you type and colours mistakes before you press Enter, with nothing to set up.",
       "mind": "Its language differs from bash, so some snippets from the web will not run.", "try": "fish" },

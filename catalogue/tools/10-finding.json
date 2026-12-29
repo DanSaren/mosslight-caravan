@@ -10,7 +10,7 @@
     { "pkg": "fd", "name": "fd", "hint": "Find files by name, without the riddles", "word": "fd",
       "why": "What find would be if it were made today: \"fd holiday\" finds your holiday.",
       "mind": "Skips hidden files unless you add -H.", "try": "fd --max-depth 2" },
-    { "pkg": "zoxide", "name": "zoxide", "hint": "Jump to folders you have been in", "word": "z",
+    { "pkg": "zoxide", "name": "zoxide", "hint": "Jump to folders you have been in", "word": "z", "program": "zoxide",
       "why": "It remembers where you go. \"z moss\" takes you to ~/Projects/mosslight from anywhere.",
       "mind": "It has to see you visit a folder once before it can take you there.",
       "hook": { "about": "The word z, and zi to choose from a list", "sh": "eval \"$(zoxide init bash)\"", "auto": true } },
