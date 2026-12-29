@@ -21,6 +21,7 @@ case $4 in
   stale) echo "error: failed retrieving file 'stale.zst' from mirror : The requested URL returned error: 404"; exit 1 ;;
   shy) echo "Error executing command as another user: Not authorized"; exit 127 ;;
   closed) exit 126 ;;
+  deaf) trap '' INT; sleep 20 & wait ;;
   slow) trap 'exit 130' INT; echo ":: Retrieving packages..."; for i in $(seq 100); do sleep .1; done ;;
 esac
 echo ":: Retrieving packages..."; printf ' Total (1/2)   3.0 MiB  1.0 MiB/s 00:01 [##--]  50%%\r'; sleep .1
@@ -103,6 +104,20 @@ class Working(unittest.TestCase):
         t.join(8)
         self.assertFalse(t.is_alive())
         self.assertEqual((job("slow")["stage"], job("later")["stage"]), ("stopped", "stopped"))
+
+    def test_calling_off_the_password(self):
+        jobs.add("install", "deaf")
+        t = threading.Thread(target=jobs.work)
+        t.start()
+        until = time.time() + 5
+        while not any(j["pkg"] == "deaf" and j["stage"] == "asking" for j in jobs.read()) and time.time() < until:
+            time.sleep(.05)
+        time.sleep(.3)
+        jobs.stop(job("deaf")["id"])
+        self.assertEqual(job("deaf")["stage"], "asking")
+        t.join(5)
+        self.assertFalse(t.is_alive())
+        self.assertEqual(job("deaf")["stage"], "stopped")
 
     def test_after_a_crash(self):
         jobs.add("install", "half")

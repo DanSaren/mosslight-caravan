@@ -54,10 +54,17 @@ def read():
 
 
 def ready():
-    """The window watches the file, so there has to be one."""
-    if not os.path.exists(JOBS):
+    """The window watches the file, so there has to be one, without jobs in it that nobody works on any more."""
+    mine = Held("work", wait=False)
+    if mine.got or not os.path.exists(JOBS):
         with Held("list"):
-            save(read())
+            save(settled(read()) if mine.got else read())
+    mine.free()
+
+
+def settled(jobs):
+    """While nobody is working, whatever looks busy was left behind by a crash."""
+    return [{**j, "stage": "failed", "why": "It was interrupted.", "cure": ""} if j["stage"] not in (*OVER, "waiting") else j for j in jobs]
 
 
 def save(jobs):
@@ -101,9 +108,8 @@ def work():
     if not mine.got:
         mine.free()
         return
-    # nobody else is working, so whatever looks busy was left behind by a crash
     with Held("list"):
-        save([{**j, "stage": "failed", "why": "It was interrupted."} if j["stage"] not in OVER + ("waiting",) else j for j in read()])
+        save(settled(read()))
     while True:
         with Held("list"):
             job = next((j for j in read() if j["stage"] == "waiting"), None)
@@ -146,12 +152,13 @@ def follow(command, job):
     pid, tty = pty.fork()
     if pid == 0:
         os.environ["TERM"] = "dumb"
+        signal.signal(signal.SIGHUP, signal.SIG_DFL)  # we do not listen to it, but this one has to: see below
         try:
             os.execvp(command[0], command)
         except OSError:
             os._exit(127)
     fcntl.ioctl(tty, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 100, 0, 0))
-    said, rest, last, asked = [], "", 0, False
+    said, rest, last, asked = [], "", 0, 0
     while True:
         if select.select([tty], [], [], 0.3)[0]:
             try:
@@ -165,12 +172,17 @@ def follow(command, job):
             stage, part = progress(lines + [rest], job["stage"], job["part"])
             if stage != job["stage"] or (part != job["part"] and time.monotonic() - last > 0.25):
                 last = time.monotonic()
-                note(job, stage=stage, part=part)
+                try:
+                    note(job, stage=stage, part=part)
+                except OSError:  # a full disk is no reason to drop pacman in the middle of its work
+                    job.update(stage=stage, part=part)
         if not asked and job["stage"] in CALLABLE and stopped(job):
-            asked = True
+            asked = time.monotonic()
             os.write(tty, b"\x03")  # Ctrl+C, as if typed: pacman tidies up after itself
-    _, status = os.waitpid(pid, 0)
+        if asked and job["stage"] == "asking" and time.monotonic() - asked > 0.5:
+            break  # pkexec does not listen while it waits for the password; it goes when its terminal does
     os.close(tty)
+    _, status = os.waitpid(pid, 0)
     return os.waitstatus_to_exitcode(status), said + [rest.strip()]
 
 
@@ -233,6 +245,7 @@ def reason(code, said, op="install"):
 
 
 def ask(op, pkg="", name=""):
+    ready()
     add(op, pkg, name)
     signal.signal(signal.SIGHUP, signal.SIG_IGN)
     work()
