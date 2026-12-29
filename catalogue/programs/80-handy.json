@@ -6,7 +6,7 @@
       "mind": "Install it on the phone too. Both have to be on the same network." },
     { "pkg": "mission-center", "name": "Mission Center", "hint": "How the computer is doing",
       "why": "Processor, memory, disk and graphics in clear charts, much like on Windows.",
-      "mind": "Mosslight has a smaller Task Manager on board." },
+      "mind": "For a quick look, btop does much the same in a terminal." },
     { "pkg": "qalculate-gtk", "name": "Qalculate!", "hint": "A calculator that knows units",
       "why": "Type \"3 feet to cm\" or \"solve x^2 = 2\" and it does. Money, too.",
       "mind": "Fetches exchange rates from the internet." },

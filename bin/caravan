@@ -1,5 +1,11 @@
 #!/usr/bin/python3 -I
-"""The Caravan without its window. Everything the window knows and does goes through here:
+"""The Caravan: good programs and terminal tools for Arch Linux.
+
+    caravan                          the shop in this terminal
+    caravan window                   the shop in a window
+    caravan upgrade                  the newest version of the Caravan itself
+
+What the windows are made of, for scripts and for the curious:
 
     caravan wares                    every ware, with its shelf, sizes and whether it is here, as JSON
     caravan seek WORDS               what the Arch repositories have by that name, as JSON
@@ -7,9 +13,10 @@
     caravan ask install|remove PKG [NAME]
     caravan ask update [PKG NAME]    bring the system up to date (and then install PKG)
     caravan stop ID                  call off a job that has not begun to change anything
-    caravan hook PKG on|off          let a tool into every Mosslight terminal, or keep it out
+    caravan hook PKG on|off          let a tool into your shell, or keep it out
 
 --keep FOLDER   lists of packages (*.txt) that must stay, such as those the desktop is made of
+--door SOCKET   sudo asks for the password there, instead of polkit (see lib/caravan/keys.py)
 """
 import os
 import sys

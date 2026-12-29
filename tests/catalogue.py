@@ -44,9 +44,10 @@ for path in sorted(glob.glob(ROOT + "/catalogue/*/*.json")):
         if w.get("hint", "").endswith("."):
             no(f"{p}: a hint has no full stop")
         if "hook" in w:
-            if not {"about", "sh"} <= set(w["hook"]):
-                no(f"{p}: a hook needs about and sh")
-            elif subprocess.run(["bash", "-n", "-c", w["hook"]["sh"]], capture_output=True).returncode:
+            h = w["hook"]
+            if "about" not in h or ("sh" in h) == ("init" in h) or not {"about", "sh", "fish", "init", "auto", "prompt"} >= set(h):
+                no(f"{p}: a hook needs about, and either init or sh (with fish)")
+            elif subprocess.run(["bash", "-n", "-c", h.get("sh", "")], capture_output=True).returncode:
                 no(f"{p}: its hook is not proper bash")
         need = f"catalogue/icons/{p}.png" if kind == "programs" else f"catalogue/samples/{p}.json"
         if not os.path.exists(f"{ROOT}/{need}"):

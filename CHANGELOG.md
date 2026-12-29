@@ -1,5 +1,13 @@
 # What is new
 
+## 1.1.0
+**The Caravan no longer needs Mosslight.** Any Arch Linux can have it, with or without a desktop.
+
+- **In the terminal**: type `caravan`. The wagon stands by the road in letters, stars and all, and the same 47 tools are on its shelves, with a look at each before you take it. Arrow keys or mouse, `/` to search all of Arch, Enter to install, try or remove. It works over SSH and on a console without a desktop, down to sixteen colours or none.
+- **In a window on other desktops**: the same shop as in Mosslight, light or dark like the desktop around it.
+- Tools move into bash, zsh and fish. Outside of Mosslight that takes one line in your shell's setup. You are told before, and it goes again with the last tool.
+- In a terminal `sudo` asks for the password, once for as long as it remembers. In a window it is still polkit.
+
 ## 1.0.0
 The Caravan opens its hatch.
 

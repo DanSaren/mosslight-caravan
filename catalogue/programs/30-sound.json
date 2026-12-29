@@ -9,7 +9,7 @@
       "mind": "Hardly any buttons. Press ? to see the keys." },
     { "pkg": "obs-studio", "name": "OBS Studio", "hint": "Record and stream the screen",
       "why": "What nearly every streamer uses. Scenes, cameras and sound, mixed live.",
-      "mind": "Pick \"Screen Capture (PipeWire)\" as the source on this desktop." },
+      "mind": "Pick \"Screen Capture (PipeWire)\" as the source on Wayland." },
     { "pkg": "kdenlive", "name": "Kdenlive", "hint": "Cut films",
       "why": "A proper editor with many tracks, friendly enough for a first holiday film.",
       "mind": "Save often; long projects ask a lot of the computer." },

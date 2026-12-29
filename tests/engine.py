@@ -1,17 +1,19 @@
 """The engine, in a home folder and a runtime folder of its own, with something harmless in place of pkexec."""
 import os
+import socket
 import subprocess
 import sys
 import tempfile
 import threading
 import time
 import unittest
+import warnings
 
 ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 BOX = tempfile.TemporaryDirectory()
 os.environ.update(HOME=BOX.name, XDG_RUNTIME_DIR=BOX.name + "/run", XDG_CACHE_HOME=BOX.name + "/cache", PATH=BOX.name + "/bin:" + os.environ["PATH"])
 sys.path.insert(0, ROOT + "/lib")
-from caravan import hooks, jobs, pacman, places  # noqa: E402
+from caravan import host, hooks, jobs, keys, pacman, places  # noqa: E402
 
 PKEXEC = r"""#!/bin/bash
 # pkexec --disable-internal-agent HAND OP [PACKAGE]
@@ -29,11 +31,26 @@ echo ":: Processing package changes..."; printf '(1/2) installing a  [####] 100%
 """
 
 
+SUDO = r"""#!/bin/bash
+# sudo -A -- HAND OP [PACKAGE], which like the real one remembers the terminal it has asked at
+ticket=$HOME/ticket-$(tty | tr / _)-$(ps -o sid= $$ | tr -d ' ')
+for i in 1 2 3; do
+  [ -e "$ticket" ] && break
+  word=$("$SUDO_ASKPASS" "Password: ") || { echo "sudo: no password was provided"; exit 1; }
+  [ "$word" = moss ] && touch "$ticket" || echo "Sorry, try again."
+done
+[ -e "$ticket" ] || { echo "sudo: 3 incorrect password attempts"; exit 1; }
+echo "sudo $4 $5" >> "$HOME/done"; echo ":: Processing package changes..."
+"""
+
+
 def setUpModule():
+    warnings.filterwarnings("ignore", "This process .* is multi-threaded")  # only here; the engine has one thread
     os.makedirs(BOX.name + "/bin")
-    with open(BOX.name + "/bin/pkexec", "w") as f:
-        f.write(PKEXEC)
-    os.chmod(BOX.name + "/bin/pkexec", 0o755)
+    for name, text in (("pkexec", PKEXEC), ("sudo", SUDO)):
+        with open(f"{BOX.name}/bin/{name}", "w") as f:
+            f.write(text)
+        os.chmod(f"{BOX.name}/bin/{name}", 0o755)
 
 
 def job(pkg):
@@ -126,7 +143,77 @@ class Working(unittest.TestCase):
         self.assertEqual((job("half")["stage"], job("half")["why"]), ("failed", "It was interrupted."))
 
 
+class Door(unittest.TestCase):
+    """The terminal version: sudo, and a password that is asked for through a socket."""
+
+    address = BOX.name + "/door"
+
+    def answer(self, *words):
+        s = socket.socket(socket.AF_UNIX)
+        s.bind(self.address)
+        s.listen()
+        self.knocks = []
+
+        def serve():
+            for word in words:
+                c, _ = s.accept()
+                self.knocks.append(word)
+                with c:
+                    c.sendall(word and word + b"\n")
+
+        threading.Thread(target=serve, daemon=True).start()
+        self.addCleanup(s.close)
+
+    def tearDown(self):
+        if os.path.exists(self.address):
+            os.remove(self.address)
+
+    def test_asked_once(self):
+        self.answer(b"wrong", b"moss", b"never")
+        jobs.ready()
+        jobs.add("install", "one", "", self.address)
+        t = threading.Thread(target=jobs.work)
+        t.start()
+        self.wait("one")
+        jobs.add("remove", "two", "", self.address)  # while the runner still lingers
+        self.wait("two")
+        os.remove(self.address)  # the shop closes, so the runner goes home
+        t.join(3)
+        self.assertFalse(t.is_alive())
+        self.assertEqual(self.knocks, [b"wrong", b"moss"])
+        with open(BOX.name + "/done") as f:
+            self.assertEqual(f.read().splitlines()[-2:], ["sudo install one", "sudo remove two"])
+
+    def wait(self, pkg):
+        until = time.time() + 6
+        while job(pkg)["stage"] not in jobs.OVER and time.time() < until:
+            time.sleep(.05)
+        self.assertEqual(job(pkg)["stage"], "done")
+
+    def test_no_and_wrong(self):
+        for words, stage, why in (((b"",), "stopped", "Nobody gave"), ((b"a", b"b", b"c"), "failed", "not accepted")):
+            self.answer(*words)
+            jobs.add("install", "one", "", self.address)
+            t = threading.Thread(target=jobs.work)
+            t.start()
+            until = time.time() + 6
+            while job("one")["stage"] not in jobs.OVER and time.time() < until:
+                time.sleep(.05)
+            os.remove(self.address)
+            t.join(3)
+            self.assertEqual(job("one")["stage"], stage)
+            self.assertIn(why, job("one")["why"])
+
+    def test_root_needs_nobody(self):
+        self.addCleanup(setattr, os, "getuid", os.getuid)
+        os.getuid = lambda: 0
+        self.assertEqual(keys.command("", ["install", "x"])[0][1:], ["install", "x"])
+
+
 class Hooks(unittest.TestCase):
+    def setUp(self):
+        self.elsewhere("bash")
+
     def test_there_and_gone(self):
         jobs.ask("install", "zoxide")
         self.assertTrue(hooks.on("zoxide"))
@@ -139,6 +226,55 @@ class Hooks(unittest.TestCase):
         jobs.ask("install", "starship")  # changes the prompt, so only when asked for
         self.assertFalse(hooks.on("starship"))
 
+    def elsewhere(self, shell):
+        """An Arch without Mosslight, with that shell"""
+        host.mosslight.cache_clear()
+        os.environ["SHELL"] = "/usr/bin/" + shell
+
+    def test_other_shells(self):
+        rc = BOX.name + "/.bashrc"
+        with open(rc, "w") as f:
+            f.write("alias x=y")  # without an end of line
+        self.elsewhere("bash")
+        hooks.put("zoxide")
+        hooks.put("eza")
+        with open(rc) as f:
+            text = f.read()
+        self.assertTrue(text.startswith("alias x=y\n"))
+        self.assertEqual(text.count(hooks.LINE), 1)
+        r = subprocess.run(["bash", "-c", f"zoxide() {{ echo 'z_is=here'; }}; . {rc}; echo $z_is"], capture_output=True, text=True)
+        self.assertEqual((r.stdout, r.stderr), ("here\n", ""))
+        hooks.put("zoxide", False)
+        hooks.put("eza", False)
+        with open(rc) as f:
+            self.assertEqual(f.read(), "alias x=y\n")
+        self.elsewhere("zsh")
+        self.assertIn("zoxide init zsh", hooks.text(hooks.ware("zoxide")))
+        self.elsewhere("fish")
+        self.assertIn("zoxide init fish | source", hooks.text(hooks.ware("zoxide")))
+        self.assertTrue(hooks.path("zoxide").endswith("/fish/conf.d/caravan-zoxide.fish"))
+        self.elsewhere("tcsh")
+        jobs.ask("install", "zoxide")
+        self.assertEqual((job("zoxide")["stage"], hooks.on("zoxide")), ("done", False))
+        with self.assertRaises(ValueError):
+            hooks.put("zoxide")
+
+    def test_with_mosslight(self):
+        os.makedirs(BOX.name + "/ml/install/packages")
+        os.makedirs(BOX.name + "/ml/bin")
+        os.makedirs(BOX.name + "/.local/bin")
+        open(BOX.name + "/ml/bin/mosslight", "w").close()
+        with open(BOX.name + "/ml/install/packages/a.txt", "w") as f:
+            f.write("foot  # the terminal\n")
+        os.symlink(BOX.name + "/ml/bin/mosslight", BOX.name + "/.local/bin/mosslight")
+        self.elsewhere("fish")
+        self.addCleanup(host.mosslight.cache_clear)
+        self.addCleanup(os.remove, BOX.name + "/.local/bin/mosslight")
+        self.assertEqual((host.shell(), host.startup()), ("bash", ""))
+        self.assertIn("/mosslight/terminal/rc.d/", hooks.path("zoxide"))
+        self.assertIn("foot", host.kept())
+        self.assertIn("ML_PROMPT=0; eval", hooks.text(hooks.ware("starship")))
+
     def test_command_line(self):
         r = subprocess.run([ROOT + "/bin/caravan", "hook", "../../x", "on"], capture_output=True, text=True)
         self.assertEqual(r.returncode, 1)
@@ -147,7 +283,7 @@ class Hooks(unittest.TestCase):
         with open(keep + "/a.txt", "w") as f:
             f.write("# what the desktop needs\nfoot   # the terminal\n")
         r = subprocess.run([ROOT + "/bin/caravan", "--keep", keep, "ask", "remove", "foot"], capture_output=True, text=True)
-        self.assertIn("desktop itself needs foot", r.stderr)
+        self.assertIn("itself needs foot", r.stderr)
         r = subprocess.run([ROOT + "/bin/caravan", "nonsense"], capture_output=True, text=True)
         self.assertEqual(r.returncode, 2)
 

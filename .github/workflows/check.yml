@@ -23,3 +23,50 @@ jobs:
         run: |
           root/hand install sl && pacman -Q sl
           root/hand remove sl && ! pacman -Q sl
+
+  # what somebody without Mosslight does: one line, and then shopping
+  journey:
+    runs-on: ubuntu-latest
+    container: { image: "archlinux:latest", options: "--cap-add SYS_NICE" }
+    timeout-minutes: 15
+    steps:
+      - run: pacman -Syu --noconfirm git sudo
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - name: A user with a password, and a release made of this commit
+        run: |
+          useradd -m -s /bin/bash hero && echo hero:moss | chpasswd
+          echo 'hero ALL=(ALL) ALL' > /etc/sudoers.d/hero
+          git config --global --add safe.directory '*'
+          git clone -q --bare . /srv/caravan && git -C /srv/caravan tag -f v99.0.0 "$(git rev-parse HEAD)" && chown -R hero: /srv/caravan
+          echo 'hero ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/zz-while-installing
+      - name: The terminal version, with the one line from the README
+        run: |
+          runuser -l hero -c "CARAVAN_REPO=file:///srv/caravan bash $PWD/get.sh --yes"
+          rm /etc/sudoers.d/zz-while-installing
+          runuser -l hero -c 'bash -ic "caravan --version"'
+      - name: Shopping with the real sudo and the real pacman
+        run: runuser -l hero -c 'python3 -I ~/.local/share/caravan/tests/terminal.py --real moss'
+      - name: Tools move into every shell, and out again
+        run: |
+          pacman -S --needed --noconfirm zsh fish zoxide fzf direnv starship git-delta yazi eza
+          for sh in bash zsh fish; do
+            runuser -l hero -c "export SHELL=/usr/bin/$sh; for t in zoxide fzf direnv starship git-delta yazi eza; do ~/.local/bin/caravan hook \$t on; done"
+            said=$(runuser -l hero -c "$sh -ic 'type z y ll > /dev/null && echo \$GIT_PAGER'" 2>&1)
+            echo "$sh: $said"; [ "$(tail -1 <<< "$said")" = delta ] && ! grep -qiE 'error|not found|unknown' <<< "$said"
+            runuser -l hero -c "SHELL=/usr/bin/$sh ~/.local/bin/caravan hook all off"
+          done
+          ! grep -rl Caravan /home/hero/.bashrc /home/hero/.zshrc /home/hero/.config/fish
+      - name: The window
+        run: |
+          echo 'hero ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/zz-while-installing
+          runuser -l hero -c '~/.local/share/caravan/install.sh --window --yes'
+          pacman -S --needed --noconfirm labwc grim wlr-randr dbus
+          runuser -l hero -c '~/.local/share/caravan/tests/window.sh /tmp/window.png'
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: window, path: /tmp/window.png, if-no-files-found: ignore }
+      - name: And out again
+        run: |
+          runuser -l hero -c '~/.local/share/caravan/install.sh --remove'
+          test ! -e /home/hero/.local/share/caravan -a ! -e /usr/local/lib/mosslight-caravan -a ! -L /home/hero/.local/bin/caravan

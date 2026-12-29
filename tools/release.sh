@@ -1,7 +1,7 @@
 #!/bin/bash
 # Publishes a new release:   tools/release.sh 1.1.0
 # First write what is new under "## 1.1.0" in CHANGELOG.md. Every Mosslight takes the newest release with its next
-# mosslight-update, whatever its own version is.
+# mosslight-update, whatever its own version is; everybody else with caravan upgrade.
 cd "$(dirname "$(realpath "$0")")/.." || exit 1
 stop() { echo "$1" >&2; exit 1; }
 v=$1; [[ $v =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || stop "Which version? For example: tools/release.sh 1.1.0 (now: $(cat VERSION))"

@@ -12,5 +12,5 @@ jobs:
         run: |
           test "v$(cat VERSION)" = "$TAG"
           awk -v v="${TAG#v}" '/^## /{on = ($2 == v); next} on' CHANGELOG.md > notes.md
-          printf '\nMosslight fetches it with: `mosslight-update`\n' >> notes.md
+          printf '\n### Install\nWith Mosslight: `mosslight-update`. On any other Arch, with or without a desktop:\n```\ncurl -fsSL https://raw.githubusercontent.com/%s/main/get.sh | bash\n```\nAlready have it? `caravan upgrade`\n' "$GITHUB_REPOSITORY" >> notes.md
           gh release create "$TAG" --verify-tag --title "Caravan ${TAG#v}" --notes-file notes.md

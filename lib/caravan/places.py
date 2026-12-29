@@ -6,7 +6,6 @@ HOME = os.path.expanduser("~")
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
 CACHE = os.environ.get("XDG_CACHE_HOME", HOME + "/.cache") + "/mosslight/caravan.json"
 RUN = os.environ.get("XDG_RUNTIME_DIR", "/tmp/caravan-" + str(os.getuid())) + "/mosslight-caravan"
-HOOKS = HOME + "/.config/mosslight/terminal/rc.d"
 # The one program that runs as root. install.sh puts it there; it belongs to root and is not in anybody's home folder.
 HAND = "/usr/local/lib/mosslight-caravan/hand"
 
@@ -18,6 +17,16 @@ def package(name):
     if not PACKAGE.fullmatch(name):
         raise ValueError(f'"{name}" is not the name of a package')
     return name
+
+
+def private(folder):
+    """Makes a folder that nobody else can look into. /tmp is everybody's, so there somebody could have been first."""
+    os.makedirs(folder, mode=0o700, exist_ok=True)
+    s = os.lstat(folder)
+    if s.st_uid != os.getuid() or not os.path.isdir(folder) or os.path.islink(folder):
+        raise PermissionError(folder + " belongs to somebody else")
+    if s.st_mode & 0o077:
+        os.chmod(folder, 0o700)
 
 
 def write(path, text):

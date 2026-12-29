@@ -92,10 +92,10 @@ Item {
                         Heading { width: parent.width; text: "In the terminal" }
                         Label { width: parent.width; wrapMode: Text.Wrap; textFormat: Text.StyledText; text: "The word is <font color=\"" + Theme.accent + "\"><b>" + (p.ware.word || "") + "</b></font>." + (p.ware.try && p.ware.here ? " Try it opens a terminal and runs it." : "") }
                         Check {
-                            visible: !!p.ware.hook && !!p.ware.here; width: parent.width; text: "In every new terminal"; hint: p.ware.hook ? p.ware.hook.about : ""
+                            visible: !!p.ware.hook && !!p.ware.here && !!Stock.host.shell; width: parent.width; text: "In every new terminal"; hint: p.ware.hook ? p.ware.hook.about : ""
                             on: Stock.hooked.includes(p.ware.pkg); onToggled: v => Stock.hook(p.ware, v)
                         }
-                        Hint { visible: !!p.ware.hook && !p.ware.here; width: parent.width; text: p.ware.hook ? (p.ware.hook.auto ? "Switched on when you install it: " : "Can be switched on once it is here: ") + p.ware.hook.about + "." : "" }
+                        Hint { visible: !!p.ware.hook && !p.ware.here && !!Stock.host.shell; width: parent.width; text: p.ware.hook ? (p.ware.hook.auto ? "Switched on when you install it: " : "Can be switched on once it is here: ") + p.ware.hook.about + "." + (Stock.host.mosslight ? "" : " " + Stock.host.hooks + ".") : "" }
                     }
                     Plate {
                         width: parent.width; spacing: 9

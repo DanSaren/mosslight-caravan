@@ -11,13 +11,13 @@ Singleton {
     id: s
     readonly property string root: Qt.resolvedUrl("..").toString().replace(/^file:\/\//, "").replace(/\/$/, "")
     readonly property string tool: root + "/bin/caravan"
-    readonly property var keep: ["--keep", App.bin + "../install/packages"]   // what the desktop itself is made of
 
     property var wares: []
     property var shelves: []
     property var hooked: []
     property var jobs: []
     property real updated: 0
+    property var host: ({})        // whose computer this is: { mosslight, shell, hooks }
     property bool ready: true      // whether the part that may install things is in place
     property bool loading: true
     property string trouble: ""
@@ -30,10 +30,10 @@ Singleton {
     function load() { reader.running = true }
     Component.onCompleted: load()
     Process {
-        id: reader; command: [s.tool].concat(s.keep, ["wares"])
+        id: reader; command: [s.tool, "wares"]
         stdout: StdioCollector { onStreamFinished: {
             var d; try { d = JSON.parse(text) } catch (e) { s.trouble = "The shop list could not be read."; s.loading = false; return }
-            s.wares = d.wares; s.shelves = d.shelves; s.hooked = d.hooked; s.updated = d.updated; s.ready = d.ready; s.trouble = ""; s.loading = false } }
+            s.wares = d.wares; s.shelves = d.shelves; s.hooked = d.hooked; s.updated = d.updated; s.ready = d.ready; s.host = d.host; s.trouble = ""; s.loading = false } }
         stderr: StdioCollector { onStreamFinished: if (text.trim()) App.note("Caravan", "error", text.trim()) }
     }
 
@@ -45,11 +45,11 @@ Singleton {
         sought = words; found = []; seeker.running = false
         if (words.length > 2) pause.restart(); else pause.stop()
     }
-    Timer { id: pause; interval: 250; onTriggered: { seeker.command = [s.tool].concat(s.keep, ["seek"], s.sought.split(/\s+/)); seeker.running = true } }
+    Timer { id: pause; interval: 250; onTriggered: { seeker.command = [s.tool, "seek"].concat(s.sought.split(/\s+/)); seeker.running = true } }
     Process { id: seeker; stdout: StdioCollector { onStreamFinished: { try { s.found = JSON.parse(text).filter(w => !s.index[w.pkg]) } catch (e) { } } } }
 
     // ---- doing
-    function ask(args) { Quickshell.execDetached([tool].concat(keep, ["ask"], args)) }
+    function ask(args) { Quickshell.execDetached([tool, "ask"].concat(args)) }
     function install(w) { ask(["install", w.pkg, w.name]) }
     function remove(w) { ask(["remove", w.pkg, w.name]) }
     function update(w) { ask(w ? ["update", w.pkg, w.name] : ["update"]) }

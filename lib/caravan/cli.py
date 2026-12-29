@@ -1,22 +1,12 @@
 """What the window asks for, answered in JSON."""
-import glob
 import json
 import os
 import sys
 
-from . import catalogue, hooks, jobs, pacman
+from . import catalogue, hooks, host, jobs, pacman
 from .places import CACHE, HAND, ROOT, package, write
 
-FORM = 1  # of what "wares" says; a new one throws the cache away
-
-
-def kept(folder):
-    """The packages that must stay, from lists with one name per line and remarks after #"""
-    out = set()
-    for path in glob.glob(folder + "/*.txt") if folder else ():
-        with open(path) as f:
-            out |= {line.split("#")[0].strip() for line in f}
-    return out - {""}
+FORM = 2  # of what "wares" says; a new one throws the cache away
 
 
 def everything(keep):
@@ -45,6 +35,7 @@ def everything(keep):
 
 def wares(keep):
     """The same, from the cache for as long as nothing changed. What costs nothing to look up is always looked up."""
+    keep = sorted(host.kept(keep))
     stamp = [FORM, keep, pacman.stamp(), [[f, os.stat(f).st_mtime] for f in catalogue.files() if os.path.exists(f)]]
     try:
         with open(CACHE) as f:
@@ -53,34 +44,58 @@ def wares(keep):
     except (OSError, ValueError, KeyError):
         data = None
     if data is None:
-        data = everything(kept(keep))
+        data = everything(keep)
         write(CACHE, json.dumps({"stamp": stamp, "data": data}))
     hooked = [w["pkg"] for w in data["wares"] if "hook" in w and hooks.on(w["pkg"])]
-    return {**data, "hooked": hooked, "ready": os.access(HAND, os.X_OK)}
+    return {**data, "hooked": hooked, "ready": os.access(HAND, os.X_OK), "host": host.about()}
+
+
+def sought(words, keep):
+    """What all of Arch has by that name"""
+    here = pacman.installed()
+    return [{**w, "kind": "wild", **({"here": here[w["pkg"]]} if w["pkg"] in here else {}), "stays": w["pkg"] in keep} for w in pacman.seek(words.split())]
 
 
 def main(args, usage):
-    keep = ""
-    if args[:1] == ["--keep"] and len(args) > 1:
-        keep, args = args[1], args[2:]
+    keep = door = ""
+    while args[:1] in (["--keep"], ["--door"]) and len(args) > 1:
+        keep, door = (args[1], door) if args[0] == "--keep" else (keep, args[1])
+        args = args[2:]
     try:
         match args:
+            case [] if sys.stdin.isatty() and sys.stdout.isatty():
+                from .tui import app
+                return app.run(keep)
+            case ["window"]:
+                return window()
+            case ["upgrade"]:
+                os.execv(ROOT + "/install.sh", ["install.sh", "--upgrade"])
+            case ["--help" | "-h" | "help"]:
+                print(usage.strip())
+                return 0
+            case ["--version"]:
+                with open(ROOT + "/VERSION") as f:
+                    print("Caravan", f.read().strip())
+                return 0
+            case ["hook", "all", "off"]:
+                for w in catalogue.wares():
+                    hooks.put(w["pkg"], False)
+                return 0
             case ["wares"]:
                 jobs.ready()
                 out = wares(keep)
             case ["seek", *words]:
-                here = pacman.installed()
-                out = [{**w, "kind": "wild", **({"here": here[w["pkg"]]} if w["pkg"] in here else {}), "stays": w["pkg"] in kept(keep)} for w in pacman.seek(" ".join(words).split())]
+                out = sought(" ".join(words), host.kept(keep))
             case ["weigh", "install", name]:
                 out = pacman.weigh_install(package(name))
             case ["weigh", "remove", name]:
                 out = pacman.weigh_remove(package(name))
             case ["ask", ("install" | "remove") as op, pkg, *name]:
-                if op == "remove" and pkg in kept(keep):
-                    raise ValueError("The desktop itself needs " + pkg)
-                return jobs.ask(op, package(pkg), " ".join(name))
+                if op == "remove" and pkg in host.kept(keep):
+                    raise ValueError(("The desktop" if host.mosslight() else "The Caravan") + " itself needs " + pkg)
+                return jobs.ask(op, package(pkg), " ".join(name), door)
             case ["ask", "update", *rest]:
-                return jobs.ask("update", *rest[:2])
+                return jobs.ask("update", *[*rest, "", ""][:2], door)
             case ["stop", number] if number.isdigit():
                 return jobs.stop(int(number))
             case ["hook", pkg, ("on" | "off") as way]:
@@ -93,6 +108,16 @@ def main(args, usage):
         return 1
     print(json.dumps(out, ensure_ascii=False))
     return 0
+
+
+def window():
+    """The shop with pictures. Inside Mosslight it is one of the desktop's own windows; elsewhere it brings its own frame."""
+    at = host.mosslight()
+    command = [at + "/bin/mosslight-ipc", "launch", "caravan"] if at else ["qs", "-n", "-p", ROOT + "/desk"]
+    try:
+        os.execvp(command[0], command)
+    except FileNotFoundError:
+        raise ValueError("The window needs quickshell: sudo pacman -S quickshell") from None
 
 
 __all__ = ["main", "ROOT"]

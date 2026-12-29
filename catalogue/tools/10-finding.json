@@ -3,7 +3,7 @@
   "wares": [
     { "pkg": "fzf", "name": "fzf", "hint": "Pick anything from a list by typing a bit of it", "word": "fzf",
       "why": "Turns any list into a menu. With its keys on, Ctrl+R searches everything you ever typed.",
-      "try": "fzf", "hook": { "about": "Ctrl+R searches old commands, Ctrl+T picks a file", "sh": "eval \"$(fzf --bash)\"", "auto": true } },
+      "try": "fzf", "hook": { "about": "Ctrl+R searches old commands, Ctrl+T picks a file", "init": "fzf --{shell}", "auto": true } },
     { "pkg": "ripgrep", "name": "ripgrep", "hint": "Search inside files, very fast", "word": "rg",
       "why": "Reads a whole project in the time grep needs to clear its throat, and skips what git ignores.",
       "mind": "Skips hidden files unless you add --hidden.", "try": "rg --help | head -40" },
@@ -11,15 +11,17 @@
       "why": "What find would be if it were made today: \"fd holiday\" finds your holiday.",
       "mind": "Skips hidden files unless you add -H.", "try": "fd --max-depth 2" },
     { "pkg": "zoxide", "name": "zoxide", "hint": "Jump to folders you have been in", "word": "z", "program": "zoxide",
-      "why": "It remembers where you go. \"z moss\" takes you to ~/Projects/mosslight from anywhere.",
+      "why": "It remembers where you go. \"z moss\" takes you to ~/games/mosslight from anywhere.",
       "mind": "It has to see you visit a folder once before it can take you there.",
-      "hook": { "about": "The word z, and zi to choose from a list", "sh": "eval \"$(zoxide init bash)\"", "auto": true } },
+      "hook": { "about": "The word z, and zi to choose from a list", "init": "zoxide init {shell}", "auto": true } },
     { "pkg": "eza", "name": "eza", "hint": "ls with colour and good sense", "word": "eza",
       "why": "Shows at a glance what is large, what is new, and what git thinks of it.",
-      "try": "eza -l --git --group-directories-first", "hook": { "about": "ls and ll show files the eza way", "sh": "alias ls='eza --group-directories-first' ll='eza -l --git --group-directories-first'" } },
+      "try": "eza -l --git --group-directories-first", "hook": { "about": "ls and ll show files the eza way", "sh": "alias ls='eza --group-directories-first' ll='eza -l --git --group-directories-first'",
+        "fish": "alias ls 'eza --group-directories-first'; alias ll 'eza -l --git --group-directories-first'" } },
     { "pkg": "yazi", "name": "Yazi", "hint": "Files, with previews, at the speed of keys", "word": "yazi",
       "why": "Three columns, pictures and code shown beside the list, and it never makes you wait.",
       "mind": "Previews of films and documents need extra packages.", "try": "yazi",
-      "hook": { "about": "The word y: like yazi, but you stay in the folder you ended in", "sh": "y() { local t d; t=$(mktemp) && yazi \"$@\" --cwd-file=\"$t\"; d=$(cat -- \"$t\"); rm -f -- \"$t\"; [ -n \"$d\" ] && [ \"$d\" != \"$PWD\" ] && cd -- \"$d\"; }", "auto": true } }
+      "hook": { "about": "The word y: like yazi, but you stay in the folder you ended in", "sh": "y() { local t d; t=$(mktemp) && yazi \"$@\" --cwd-file=\"$t\"; d=$(cat -- \"$t\"); rm -f -- \"$t\"; [ -n \"$d\" ] && [ \"$d\" != \"$PWD\" ] && cd -- \"$d\"; }",
+        "fish": "function y; set t (mktemp); yazi $argv --cwd-file=$t; set d (cat -- $t); rm -f -- $t; test -n \"$d\"; and test \"$d\" != \"$PWD\"; and cd -- $d; end", "auto": true } }
   ]
 }

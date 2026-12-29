@@ -13,11 +13,12 @@ import re
 import select
 import signal
 import struct
+import subprocess
 import termios
 import time
 
-from . import hooks, pacman
-from .places import HAND, RUN, package, write
+from . import hooks, keys, pacman
+from .places import HAND, RUN, package, private, write
 
 JOBS, STOP = RUN + "/jobs.json", RUN + "/stop"
 OVER = ("done", "failed", "stopped")
@@ -28,7 +29,7 @@ class Held:
     """A lock that only one process has at a time. With wait=False: .got says whether we have it."""
 
     def __init__(self, name, wait=True):
-        os.makedirs(RUN, mode=0o700, exist_ok=True)
+        private(RUN)
         self.file, self.got = open(f"{RUN}/{name}.lock", "w"), True
         try:
             fcntl.flock(self.file, fcntl.LOCK_EX | (0 if wait else fcntl.LOCK_NB))
@@ -78,7 +79,7 @@ def note(job, **news):
         save([job if j["id"] == job["id"] else j for j in read()])
 
 
-def add(op, pkg="", name=""):
+def add(op, pkg="", name="", door=""):
     if op not in ("install", "remove", "update"):
         raise ValueError("unknown job " + op)
     with Held("list"):
@@ -87,7 +88,7 @@ def add(op, pkg="", name=""):
         jobs = [j for j in known if j["stage"] not in OVER]
         if not any(j["op"] == op and j["pkg"] == pkg for j in jobs):
             n = max([time.time_ns() // 1_000_000, *(j["id"] + 1 for j in known)])  # never twice the same
-            jobs.append({"id": n, "op": op, "pkg": pkg and package(pkg), "name": name or pkg, "stage": "waiting", "part": 0, "why": ""})
+            jobs.append({"id": n, "op": op, "pkg": pkg and package(pkg), "name": name or pkg, "stage": "waiting", "part": 0, "why": "", "door": door})
         save(jobs)
 
 
@@ -102,6 +103,9 @@ def stop(i):
         save(jobs)
 
 
+PATIENCE = 240  # seconds; sudo remembers the password for about as long
+
+
 def work():
     """Does what is waiting until nothing is. Returns at once when somebody else is at it already."""
     mine = Held("work", wait=False)
@@ -110,62 +114,107 @@ def work():
         return
     with Held("list"):
         save(settled(read()))
+    room, idle, door = None, 0, ""
     while True:
         with Held("list"):
             job = next((j for j in read() if j["stage"] == "waiting"), None)
             if not job:
-                mine.free()  # while holding the list, so that a new job finds either us or an open door
-                return
-        do(job)
+                idle = idle or time.monotonic()
+                if not (room and os.path.exists(door) and time.monotonic() - idle < PATIENCE):
+                    mine.free()  # while holding the list, so that a new job finds either us or an open door
+                    break
+        if not job:
+            time.sleep(0.2)
+            continue
+        # sudo remembers a password for one terminal, so everything that comes through the same door shares a room
+        idle = 0
+        if room and (room.closed or not door or job["door"] != door):
+            room = room.close()
+        room, door = room or Room(), job["door"]
+        do(job, room)
+    if room:
+        room.close()
 
 
-def do(job):
+def do(job, room):
     try:
         os.remove(STOP)
     except OSError:
         pass
     note(job, stage="asking")
-    code, said = follow(["pkexec", "--disable-internal-agent", HAND, job["op"], *([job["pkg"]] if job["pkg"] else [])], job)
+    command, env = keys.command(job["door"], [job["op"], *([job["pkg"]] if job["pkg"] else [])])
+    code, said = follow(room, command, env, job)
     if code == 0:
-        if job["op"] == "remove":
-            hooks.put(job["pkg"], False)
-        elif job["pkg"]:
-            hooks.after_install(job["pkg"])
+        try:
+            if job["op"] == "remove":
+                hooks.put(job["pkg"], False)
+            elif job["pkg"]:
+                hooks.after_install(job["pkg"])
+        except (OSError, ValueError):
+            pass  # the package is what was asked for; the switch on its page shows that it is not in the shell
         note(job, stage="done", part=1)
     elif stopped(job):
         note(job, stage="stopped", part=0)
     else:
         why, cure = reason(code, said, job["op"])
-        note(job, stage="stopped" if code == 126 else "failed", part=0, why=why, cure=cure)
+        note(job, stage="stopped" if why == NOBODY else "failed", part=0, why=why, cure=cure)
 
 
-def stopped(job):
-    try:
-        with open(STOP) as f:
-            return f.read() == str(job["id"])
-    except OSError:
-        return False
+class Room:
+    """A terminal nobody sees, with a helper in it that runs one command after the other. Only on a terminal does pacman
+    say how far it is, and sudo remember that it has asked. Closing it ends whatever still runs there."""
 
+    def __init__(self):
+        down, self.orders = os.pipe()
+        self.codes, up = os.pipe()
+        self.closed = False
+        self.pid, self.tty = pty.fork()
+        if self.pid == 0:
+            os.close(self.orders)
+            self.serve(down, up)
+        os.close(down)
+        os.close(up)
+        fcntl.ioctl(self.tty, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 100, 0, 0))
 
-def follow(command, job):
-    """Runs it on a terminal of its own, because only there pacman says how far it is. Gives its exit code and its words."""
-    pid, tty = pty.fork()
-    if pid == 0:
-        os.environ["TERM"] = "dumb"
-        signal.signal(signal.SIGHUP, signal.SIG_DFL)  # we do not listen to it, but this one has to: see below
+    @staticmethod
+    def serve(down, up):
         try:
-            os.execvp(command[0], command)
-        except OSError:
-            os._exit(127)
-    fcntl.ioctl(tty, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 100, 0, 0))
-    said, rest, last, asked = [], "", 0, 0
+            signal.signal(signal.SIGHUP, signal.SIG_DFL)  # we do not listen to it, but this one has to: see follow()
+            signal.signal(signal.SIGINT, lambda *_: None)  # Ctrl+C is meant for the command
+            with os.fdopen(down) as orders:
+                for line in orders:
+                    command, env = json.loads(line)
+                    try:
+                        code = subprocess.run(command, env={**os.environ, "TERM": "dumb", **env}).returncode
+                    except OSError as e:
+                        print(e.strerror, flush=True)
+                        code = 127
+                    os.write(up, b"%d\n" % code)
+        finally:
+            os._exit(0)
+
+    def close(self):
+        if not self.closed:
+            self.closed = True
+            for fd in (self.tty, self.orders, self.codes):
+                os.close(fd)
+            os.waitpid(self.pid, 0)
+
+
+def follow(room, command, env, job):
+    """Runs it, and writes down how far it is. Gives its exit code and its words."""
+    os.write(room.orders, (json.dumps([command, env]) + "\n").encode())
+    said, rest, last, asked, code = [], "", 0, 0, None
     while True:
-        if select.select([tty], [], [], 0.3)[0]:
+        ready = select.select([room.tty] if code is not None else [room.tty, room.codes], [], [], 0.3 if code is None else 0.05)[0]
+        if room.codes in ready:
+            code = int(os.read(room.codes, 16) or 1)  # what it said last may still be on its way
+        if room.tty in ready:
             try:
-                data = os.read(tty, 65536)
-            except OSError:  # it has finished
-                break
-            if not data:
+                data = os.read(room.tty, 65536)
+            except OSError:  # the helper itself is gone
+                code = 1 if code is None else code
+                room.close()
                 break
             *lines, rest = re.split(r"[\r\n]+", rest + re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "\n", data.decode(errors="replace")))
             said = (said + [t.strip() for t in lines if t.strip()])[-400:]
@@ -176,14 +225,23 @@ def follow(command, job):
                     note(job, stage=stage, part=part)
                 except OSError:  # a full disk is no reason to drop pacman in the middle of its work
                     job.update(stage=stage, part=part)
-        if not asked and job["stage"] in CALLABLE and stopped(job):
+        elif code is not None:
+            break
+        if code is None and not asked and job["stage"] in CALLABLE and stopped(job):
             asked = time.monotonic()
-            os.write(tty, b"\x03")  # Ctrl+C, as if typed: pacman tidies up after itself
-        if asked and job["stage"] == "asking" and time.monotonic() - asked > 0.5:
-            break  # pkexec does not listen while it waits for the password; it goes when its terminal does
-    os.close(tty)
-    _, status = os.waitpid(pid, 0)
-    return os.waitstatus_to_exitcode(status), said + [rest.strip()]
+            os.write(room.tty, b"\x03")  # Ctrl+C, as if typed: pacman tidies up after itself
+        if code is None and asked and job["stage"] == "asking" and time.monotonic() - asked > 0.5:
+            room.close()  # pkexec does not listen while it waits for the password; it goes when its terminal does
+            return 1, said
+    return code, said + [rest.strip()]
+
+
+def stopped(job):
+    try:
+        with open(STOP) as f:
+            return f.read() == str(job["id"])
+    except OSError:
+        return False
 
 
 STEP = re.compile(r"^\(\s*(\d+)/(\d+)\) (installing|upgrading|reinstalling|downgrading|removing)\b")
@@ -212,9 +270,12 @@ def progress(lines, stage, part):
     return stage, part
 
 
+NOBODY = "Nobody gave the password, so nothing was changed."
 REASONS = (
-    (r"Not authorized", "The password was not accepted, so nothing was changed.", ""),
-    (r"[Nn]o authentication agent", "Nothing could ask for the password. Log out and in again.", ""),
+    (r"no password was provided|password is required", NOBODY, ""),
+    (r"not in the sudoers file|not allowed to execute", "You are not allowed to use sudo on this computer.", ""),
+    (r"Not authorized|incorrect password attempt", "The password was not accepted, so nothing was changed.", ""),
+    (r"[Nn]o authentication agent", "This desktop has nothing that asks for passwords (a polkit agent). The shop in the terminal asks by itself: type caravan.", ""),
     (r"failed retrieving file|404|failed to retrieve some files|could not resolve host", "The package on Arch's servers is newer than the list on this computer.", "update"),
     (r"target not found", "Arch does not have it, or not under this name on this computer's list.", "update"),
     (r"unable to lock database", "Another program is installing something right now. Try again when it is done.", ""),
@@ -230,7 +291,7 @@ REASONS = (
 def reason(code, said, op="install"):
     """Why it did not work, in a sentence, and what would help: "update", "setup" or nothing."""
     if code == 126:
-        return "Nobody gave the password, so nothing was changed.", ""
+        return NOBODY, ""
     if op == "remove" and any("target not found" in t for t in said):
         return "It is not installed any more.", ""
     text = "\n".join(said)
@@ -244,8 +305,8 @@ def reason(code, said, op="install"):
     return (errors[-1].capitalize() if errors else "Pacman gave up without saying why."), ""
 
 
-def ask(op, pkg="", name=""):
+def ask(op, pkg="", name="", door=""):
     ready()
-    add(op, pkg, name)
+    add(op, pkg, name, door)
     signal.signal(signal.SIGHUP, signal.SIG_IGN)
     work()

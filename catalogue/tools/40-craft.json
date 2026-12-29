@@ -9,7 +9,7 @@
       "mind": "Say \"gh auth login\" first.", "try": "gh help" },
     { "pkg": "git-delta", "name": "delta", "hint": "Changes in git you can actually read", "word": "delta",
       "why": "Colours the code, numbers the lines, and marks the very words that changed.",
-      "hook": { "about": "git diff, log and show use it", "sh": "export GIT_PAGER=delta", "auto": true } },
+      "hook": { "about": "git diff, log and show use it", "sh": "export GIT_PAGER=delta", "fish": "set -gx GIT_PAGER delta", "auto": true } },
     { "pkg": "tmux", "name": "tmux", "hint": "Many terminals in one, that wait for you", "word": "tmux",
       "why": "Close the window, come back tomorrow, everything still runs. Also on a server far away.",
       "mind": "Its first key is Ctrl+B. Ctrl+B, then ? lists the rest.", "try": "tmux" },
@@ -21,7 +21,7 @@
     { "pkg": "direnv", "name": "direnv", "hint": "Settings that belong to a folder", "word": "direnv",
       "why": "Step into a project and its settings are there. Step out and they are gone.",
       "mind": "It asks before it trusts a folder: \"direnv allow\".",
-      "hook": { "about": "Loads .envrc files you have allowed", "sh": "eval \"$(direnv hook bash)\"", "auto": true } },
+      "hook": { "about": "Loads .envrc files you have allowed", "init": "direnv hook {shell}", "auto": true } },
     { "pkg": "tokei", "name": "tokei", "hint": "Counts your lines of code", "word": "tokei",
       "why": "Every language, comments and blanks apart, in a blink.", "try": "tokei" }
   ]
