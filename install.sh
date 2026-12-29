@@ -12,7 +12,12 @@ word=~/.local/bin/caravan; entry=${XDG_DATA_HOME:-$HOME/.local/share}/applicatio
 stop() { echo "$1" >&2; exit 1; }
 yes=0; what=
 for a; do case $a in --yes|-y) yes=1 ;; --terminal|--window|--upgrade|--remove) what=${a#--} ;; *) stop "$(sed -n '2,9s/^# \{0,1\}//p' "$0")" ;; esac; done
-ask() { local a=; [ $yes = 1 ] || read -rp "$1 [Y/n] " a < /dev/tty 2> /dev/null || return 1; ! [[ $a =~ ^[Nn] ]]; }
+# the question goes straight to the terminal, so that nothing can swallow it; without a terminal the answer is no
+ask() {
+  local a=
+  if [ $yes = 0 ]; then { : < /dev/tty; } 2> /dev/null || return 1; printf '\n%s [Y/n] ' "$1" > /dev/tty; read -r a < /dev/tty || return 1; fi
+  ! [[ $a =~ ^[Nn] ]]
+}
 root() { if [ "$EUID" = 0 ]; then "$@"; else sudo "$@"; fi; }
 need() {
   local l silent=(); mapfile -t l < <(pacman -T "$@"); [ ${#l[@]} -gt 0 ] || return 0
@@ -45,26 +50,34 @@ case $what in
       printf '[Desktop Entry]\nType=Application\nName=Caravan\nComment=Good programs and terminal tools, to install with one click\nExec="%s" window\nIcon=%s\nCategories=System;PackageManager;\nKeywords=store;shop;apps;software;install;remove;packages;\n' \
         "$here/bin/caravan" "$here/desk/icons/realm/caravan.png" > "$entry"
     fi
+    how="Type caravan"
     case ":$PATH:" in
       *":${word%/*}:"*) ;;
       *) case ${SHELL##*/} in
-          fish) fish -c 'fish_add_path ~/.local/bin' ;;
+          fish) fish -c 'fish_add_path ~/.local/bin'; how="Type caravan in a new terminal" ;;
           bash|zsh) rc=~/.${SHELL##*/}rc; [ "${SHELL##*/}" = bash ] || rc=${ZDOTDIR:-$HOME}/.zshrc
             # shellcheck disable=SC2016
             line='export PATH="$HOME/.local/bin:$PATH"'
-            grep -qsF "$line" "$rc" || { ask "Your shell does not look in ~/.local/bin yet. Add that to $rc?" && printf '%s\n' "$line" >> "$rc"; } ;;
-        esac; new=" in a new terminal" ;;
+            if grep -qsF "$line" "$rc" || { ask "Your shell does not look for programs in ~/.local/bin yet. Add that to $rc?" && printf '%s\n' "$line" >> "$rc"; }
+            then how="Type caravan in a new terminal. In this one, first: source $rc"; else how="Type $word"; fi ;;
+          *) how="Type $word" ;;
+        esac ;;
     esac
-    echo; echo "The Caravan is here. Type caravan$new$([ $what = window ] && echo ", or look for it in your menu")." ;;
+    echo; echo "The Caravan is here. $how"; [ $what = terminal ] || echo "The window is in your menu." ;;
   upgrade)
     mosslight && exec ~/.local/bin/mosslight-update
     cd "$here" || exit 1
     git symbolic-ref -q HEAD > /dev/null && stop "This copy follows a branch, so somebody works on it: git pull"
     new=$(git ls-remote --tags --refs origin 'v*' | sed 's|.*refs/tags/||' | grep -E '^v[0-9]+(\.[0-9]+)*$' | sort -V | tail -1)
     [ -n "$new" ] || stop "Could not reach $(git remote get-url origin)."
-    [ "$new" != "v$(cat VERSION)" ] || { echo "Caravan ${new#v} is the newest."; exit; }
-    git fetch -q --depth 1 origin "refs/tags/$new:refs/tags/$new" && git -c advice.detachedHead=false checkout -q "$new" || stop "Could not fetch $new. Did you change files in $here?"
-    echo "Caravan ${new#v} is here."; exec ./install.sh ;;
+    if [ "$new" = "v$(cat VERSION)" ]; then echo "Caravan ${new#v} is the newest."
+    else
+      echo "Fetching Caravan $new"
+      git fetch -q --depth 1 origin "refs/tags/$new:refs/tags/$new" && git -c advice.detachedHead=false checkout -q "$new" || stop "Could not fetch $new. Did you change files in $here?"
+    fi
+    # also when nothing is new: the first time may have been cut short
+    [ $yes = 0 ] || exec ./install.sh --yes
+    exec ./install.sh ;;
   remove)
     "$here/bin/caravan" hook all off 2> /dev/null || rm -f ~/.config/mosslight/terminal/rc.d/caravan-*.sh
     if [ -e "$hand" ] || [ -e "$rules/$rule" ]; then root rm -f "$hand" "$rules/$rule" && root rmdir "${hand%/*}"; fi

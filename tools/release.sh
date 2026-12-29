@@ -12,4 +12,5 @@ other=$(git status --porcelain | grep -vE '^.. (CHANGELOG\.md|VERSION)$'); [ -z 
 git fetch -q origin main && [ "$(git rev-list --count HEAD..origin/main)" = 0 ] || stop "GitHub has something this copy does not. First: git pull --rebase"
 tests/check.sh || stop "Not released."
 echo "$v" > VERSION; git add VERSION CHANGELOG.md; git diff --cached --quiet || git commit -qm "Release $v"
-git tag -a "v$v" -m "Caravan $v" && git push -q origin main "v$v" && echo "v$v is on its way."
+# a plain tag: for one with a text of its own, a shallow clone warns that it "is not a commit"
+git tag "v$v" && git push -q origin main "v$v" && echo "v$v is on its way."

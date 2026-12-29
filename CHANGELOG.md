@@ -1,5 +1,8 @@
 # What is new
 
+## 1.1.1
+**The installer no longer seems to freeze.** Without Mosslight it asked whether your shell may look in `~/.local/bin`, and waited for the answer, but the question could not be seen. Now it can, the download shows how far it is, and an installation that was cut short is finished by running the same line again.
+
 ## 1.1.0
 **The Caravan no longer needs Mosslight.** Any Arch Linux can have it, with or without a desktop.
 

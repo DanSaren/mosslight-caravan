@@ -20,8 +20,8 @@ main() {
   command -v git > /dev/null || root pacman -S --needed --noconfirm git || stop "Git is needed. An update first often helps: sudo pacman -Syu"
   [ -n "$v" ] || v=$(git ls-remote --tags --refs "$repo" 'v*' | sed 's|.*refs/tags/||' | grep -E '^v[0-9]+(\.[0-9]+)*$' | sort -V | tail -1)
   [ -n "$v" ] || stop "Could not find a release at $repo."
-  echo "Fetching Caravan $v into $dir"
-  git -c advice.detachedHead=false clone -q --depth 1 -b "$v" "$repo" "$dir"
+  echo "Fetching Caravan $v into $dir (a few megabytes)"
+  git -c advice.detachedHead=false clone --progress --depth 1 -b "$v" "$repo" "$dir"
   exec "$dir/install.sh" "$@"
 }
 main "$@"   # at the very end, so that half a download does nothing

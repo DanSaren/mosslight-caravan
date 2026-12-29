@@ -12,7 +12,7 @@ jobs:
     container: archlinux:latest
     timeout-minutes: 15
     steps:
-      - run: pacman -Syu --noconfirm git python shellcheck libxml2
+      - run: pacman -Syu --noconfirm git python sudo shellcheck libxml2
       - uses: actions/checkout@v7
       - name: The shop list, the scripts and the engine
         run: |
