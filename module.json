@@ -7,6 +7,5 @@
   "group": "sys",
   "hint": "Find good programs and terminal tools, and install them with one click",
   "titles": "^Caravan$",
-  "words": "store shop market apps software install uninstall remove packages download addons update",
-  "needs": "1.6.0"
+  "words": "store shop market apps software install uninstall remove packages download addons update"
 }
