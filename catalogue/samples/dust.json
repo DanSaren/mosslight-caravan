@@ -1,0 +1,12 @@
+{"rows": [
+[["4.0Ki     ┌── old-song.txt     │█         │   2%", null, null, 0]],
+[["4.0Ki     │ ┌── the-bear.txt   │█         │   2%", null, null, 0]],
+[["4.0Ki", 1, null, 0], ["     │ ├── winter-road.txt│█         │   2%", null, null, 0]],
+[["8.0Ki", 1, null, 0], ["     ├─┴ ", null, null, 0], ["north            ", 4, null, 1], ["│█         │   4%", null, null, 0]],
+[[" 16Ki   ┌─┴ ", null, null, 0], ["tales              ", 4, null, 1], ["│█         │   9%", null, null, 0]],
+[[" 20Ki   ├── ", null, null, 0], ["garden             ", 4, null, 1], ["│█         │  11%", null, null, 0]],
+[[" 44Ki   │ ┌── hills.png        │███░░░░   │  24%", null, null, 0]],
+[[" 88Ki", 1, null, 0], ["   │ ├── coast.png        │█████░░   │  48%", null, null, 0]],
+[["136Ki", 1, null, 0], ["   ├─┴ ", null, null, 0], ["maps               ", 4, null, 1], ["│███████   │  74%", null, null, 0]],
+[["184Ki", 1, null, 0], [" ┌─┴ ", null, null, 0], [".                    ", 4, null, 1], ["│█████████ │ 100%", null, null, 0]]
+]}

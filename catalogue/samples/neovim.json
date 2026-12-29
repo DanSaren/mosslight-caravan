@@ -1,0 +1,14 @@
+{"rows": [
+[["  1 from datetime import date", null, null, 0]],
+[["  2", null, null, 0]],
+[["  3 THIRST = {", null, null, 0], ["\"moonroot\"", 10, null, 0], [": 1, ", null, null, 0], ["\"thyme\"", 10, null, 0], [": 3}", null, null, 0]],
+[["  4", null, null, 0]],
+[["  5", null, null, 0]],
+[["  6 ", null, null, 0], ["def", null, null, 1], [" ", null, null, 0], ["due", 14, null, 0], ["(plant, last):", null, null, 0]],
+[["  7     ", null, null, 0], ["\"\"\"Is it time again?\"\"\"", 10, null, 0]],
+[["  8     days = (date.today() - last).days", null, null, 0]],
+[["  9     ", null, null, 0], ["return", null, null, 1], [" days >= THIRST[plant]", null, null, 0]],
+[["~", null, null, 0]],
+[["~", null, null, 0]],
+[["garden/water.py                 1,1            All", 0, 7, 0]]
+]}

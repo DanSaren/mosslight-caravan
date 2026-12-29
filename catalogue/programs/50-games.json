@@ -1,0 +1,29 @@
+{
+  "name": "Games", "icon": "dice",
+  "wares": [
+    { "pkg": "steam", "name": "Steam", "hint": "The great game shop", "closed": true,
+      "why": "Thousands of Windows games run through its Proton layer with nothing to set up.",
+      "mind": "Closed source. Lives in Arch's multilib repository, and wants a graphics card." },
+    { "pkg": "lutris", "name": "Lutris", "hint": "All your other games in one place",
+      "why": "Installs games from GOG, Epic and old discs with recipes that others have tested.",
+      "mind": "The recipes come from the community. Read what one does before you run it." },
+    { "pkg": "prismlauncher", "name": "Prism Launcher", "hint": "Minecraft, with mods kept apart",
+      "why": "Every world gets its own version and mods. Packs from CurseForge and Modrinth, one click.",
+      "mind": "You need a Minecraft account that owns the game." },
+    { "pkg": "supertuxkart", "name": "SuperTuxKart", "hint": "Kart racing for the whole sofa",
+      "why": "Cheerful, complete and free, with split screen and races over the network.",
+      "mind": "Without a graphics card, turn the effects down." },
+    { "pkg": "0ad", "name": "0 A.D.", "hint": "Ancient empires, at war",
+      "why": "Age of Empires for people who like history. More than a dozen civilisations, all free.",
+      "mind": "A big download, and large battles get slow." },
+    { "pkg": "wesnoth", "name": "Battle for Wesnoth", "hint": "Elves, orcs and hexagons",
+      "why": "A classic of turn-based fantasy with over a dozen campaigns and a soul of its own.",
+      "mind": "The dice can be cruel. It runs on anything." },
+    { "pkg": "openttd", "name": "OpenTTD", "hint": "Build railways until late at night",
+      "why": "Transport Tycoon, kept alive and made far larger by the people who loved it.",
+      "mind": "It offers to fetch free graphics the first time." },
+    { "pkg": "luanti", "name": "Luanti", "hint": "Voxel worlds, made by their players",
+      "why": "Formerly Minetest. Hundreds of games and mods to pick from inside the program.",
+      "mind": "Empty at first: choose a game under Content." }
+  ]
+}

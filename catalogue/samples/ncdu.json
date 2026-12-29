@@ -1,0 +1,15 @@
+{"rows": [
+[["ncdu 2.9.2 ~ Use the arrow keys to navigate, press", 0, 7, 0]],
+[["--- /home/robin ----------------------------------", null, null, 0]],
+[["  136.0 KiB [##########] /maps                    ", 0, 7, 0]],
+[["   20.0 KiB [#         ] /garden", null, null, 0]],
+[["   16.0 KiB [#         ] /tales", null, null, 0]],
+[["    4.0 KiB [          ]  lantern.txt", null, null, 0]],
+[["    4.0 KiB [          ]  README.md", null, null, 0]],
+[["    4.0 KiB [          ]  note", null, null, 0]],
+[],
+[],
+[],
+[],
+[["*", 0, 7, 0], ["Total disk usage: ", 0, 7, 1], ["184.0 KiB   Apparent size: 1271", 0, 7, 0]]
+]}

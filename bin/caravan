@@ -1,0 +1,20 @@
+#!/usr/bin/python3 -I
+"""The Caravan without its window. Everything the window knows and does goes through here:
+
+    caravan wares                    every ware, with its shelf, sizes and whether it is here, as JSON
+    caravan seek WORDS               what the Arch repositories have by that name, as JSON
+    caravan weigh install|remove PKG what that would bring or take along, as JSON
+    caravan ask install|remove PKG [NAME]
+    caravan ask update [PKG NAME]    bring the system up to date (and then install PKG)
+    caravan stop ID                  call off a job that has not begun to change anything
+    caravan hook PKG on|off          let a tool into every Mosslight terminal, or keep it out
+
+--keep FOLDER   lists of packages (*.txt) that must stay, such as those the desktop is made of
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "lib"))
+from caravan.cli import main  # noqa: E402
+
+sys.exit(main(sys.argv[1:], __doc__))

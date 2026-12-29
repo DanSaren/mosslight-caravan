@@ -1,0 +1,8 @@
+{"rows": [
+[["~ >", 2, null, 0], [" just --list", null, null, 0]],
+[["Available recipes:", null, null, 0]],
+[["    pick ", null, null, 0], ["basket", 6, null, 0], ["=", null, null, 0], ["'1'", 2, null, 0], [" ", null, null, 0], ["#", 4, null, 0], [" ", null, null, 0], ["what is ripe", 4, null, 0]],
+[["    water           ", null, null, 0], ["#", 4, null, 0], [" ", null, null, 0], ["water whatever is thirsty", 4, null, 0]],
+[["~ >", 2, null, 0], [" just water", null, null, 0]],
+[["moonroot: done", null, null, 0]]
+]}

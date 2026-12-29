@@ -1,0 +1,13 @@
+{"rows": [
+[["{", null, null, 1]],
+[["  ", null, null, 0], ["\"from\"", 4, null, 1], [":", null, null, 1], [" ", null, null, 0], ["\"Harbour\"", 2, null, 0], [",", null, null, 1]],
+[["  ", null, null, 0], ["\"to\"", 4, null, 1], [":", null, null, 1], [" ", null, null, 0], ["\"Hill gate\"", 2, null, 0], [",", null, null, 1]],
+[["  ", null, null, 0], ["\"miles\"", 4, null, 1], [":", null, null, 1], [" 14", null, null, 0], [",", null, null, 1]],
+[["  ", null, null, 0], ["\"inns\"", 4, null, 1], [":", null, null, 1], [" ", null, null, 0], ["[", null, null, 1]],
+[["    ", null, null, 0], ["\"The Lamp\"", 2, null, 0], [",", null, null, 1]],
+[["    ", null, null, 0], ["\"Half a Goose\"", 2, null, 0]],
+[["  ", null, null, 0], ["],", null, null, 1]],
+[["  ", null, null, 0], ["\"safe\"", 4, null, 1], [":", null, null, 1], [" true", null, null, 0], [",", null, null, 1]],
+[["  ", null, null, 0], ["\"toll\"", 4, null, 1], [":", null, null, 1], [" ", null, null, 0], ["null", 8, null, 0]],
+[["}", null, null, 1]]
+]}

@@ -1,0 +1,28 @@
+{
+  "name": "For your craft", "icon": "hammer",
+  "wares": [
+    { "pkg": "lazygit", "name": "lazygit", "hint": "Git without holding your breath", "word": "lazygit",
+      "why": "Commits, branches and rescues on one screen, each a key away. It shows the git command, so you learn.",
+      "mind": "Start it inside a git folder.", "try": "lazygit" },
+    { "pkg": "github-cli", "name": "GitHub CLI", "hint": "GitHub from where you already are", "word": "gh",
+      "why": "Pull requests, issues and releases without leaving for the browser.",
+      "mind": "Say \"gh auth login\" first.", "try": "gh help" },
+    { "pkg": "git-delta", "name": "delta", "hint": "Changes in git you can actually read", "word": "delta",
+      "why": "Colours the code, numbers the lines, and marks the very words that changed.",
+      "hook": { "about": "git diff, log and show use it", "sh": "export GIT_PAGER=delta", "auto": true } },
+    { "pkg": "tmux", "name": "tmux", "hint": "Many terminals in one, that wait for you", "word": "tmux",
+      "why": "Close the window, come back tomorrow, everything still runs. Also on a server far away.",
+      "mind": "Its first key is Ctrl+B. Ctrl+B, then ? lists the rest.", "try": "tmux" },
+    { "pkg": "zellij", "name": "Zellij", "hint": "Panes and tabs, with the keys written below", "word": "zellij",
+      "why": "Does what tmux does, and tells you how along the bottom of the screen.",
+      "mind": "Larger than tmux, and some of its keys clash with programs inside.", "try": "zellij" },
+    { "pkg": "just", "name": "just", "hint": "A project's commands, given names", "word": "just",
+      "why": "Write the long command down once in a justfile. After that it is \"just build\".", "try": "just --help" },
+    { "pkg": "direnv", "name": "direnv", "hint": "Settings that belong to a folder", "word": "direnv",
+      "why": "Step into a project and its settings are there. Step out and they are gone.",
+      "mind": "It asks before it trusts a folder: \"direnv allow\".",
+      "hook": { "about": "Loads .envrc files you have allowed", "sh": "eval \"$(direnv hook bash)\"", "auto": true } },
+    { "pkg": "tokei", "name": "tokei", "hint": "Counts your lines of code", "word": "tokei",
+      "why": "Every language, comments and blanks apart, in a blink.", "try": "tokei" }
+  ]
+}

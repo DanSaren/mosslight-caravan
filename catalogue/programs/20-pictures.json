@@ -1,0 +1,23 @@
+{
+  "name": "Pictures", "icon": "palette",
+  "wares": [
+    { "pkg": "gimp", "name": "GIMP", "hint": "Edit and retouch photos",
+      "why": "The heavy toolbox for pictures: layers, masks, and a filter for every occasion.",
+      "mind": "Its way of working takes an afternoon to learn if you come from Photoshop." },
+    { "pkg": "krita", "name": "Krita", "hint": "Digital painting and animation",
+      "why": "Made by painters, and it shows in the brushes. Works with drawing tablets straight away.",
+      "mind": "For painting more than for photos." },
+    { "pkg": "inkscape", "name": "Inkscape", "hint": "Drawings that scale: logos, posters, SVG",
+      "why": "The open answer to Illustrator. What it draws stays sharp at any size.",
+      "mind": "Very large drawings can make it slow." },
+    { "pkg": "blender", "name": "Blender", "hint": "Three-dimensional art, from model to film",
+      "why": "Studios make whole films with it. Modelling, animation and rendering, for nothing.",
+      "mind": "It wants a real graphics card. In a virtual machine it may not start." },
+    { "pkg": "darktable", "name": "darktable", "hint": "Develop raw photos",
+      "why": "A darkroom that never touches the original: every change can be undone years later.",
+      "mind": "Many knobs. Begin with exposure and colour calibration." },
+    { "pkg": "digikam", "name": "digiKam", "hint": "Sort a lifetime of photos",
+      "why": "Tags, faces, places and dates, for collections that outgrew folders.",
+      "mind": "Brings a good part of KDE with it." }
+  ]
+}

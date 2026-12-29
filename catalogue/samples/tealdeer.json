@@ -1,0 +1,14 @@
+{"rows": [
+[["~ >", 2, null, 0], [" tldr tar", null, null, 0]],
+[],
+[["  Archiving utility.", null, null, 0]],
+[],
+[["  ", null, null, 0], ["Create an archive from files:", 2, null, 0]],
+[["      ", null, null, 0], ["tar cf ", 6, null, 0], ["target.tar file1 file2", 3, null, 0]],
+[],
+[["  ", null, null, 0], ["Extract an archive where you are:", 2, null, 0]],
+[["      ", null, null, 0], ["tar xvf ", 6, null, 0], ["source.tar.gz", 3, null, 0]],
+[],
+[["  ", null, null, 0], ["List what is in it:", 2, null, 0]],
+[["      ", null, null, 0], ["tar tvf ", 6, null, 0], ["source.tar", 3, null, 0]]
+]}

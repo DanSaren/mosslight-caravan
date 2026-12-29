@@ -1,0 +1,14 @@
+{"rows": [
+[["~ >", 2, null, 0], [" gh pr status", null, null, 0]],
+[],
+[["Current branch", null, null, 1]],
+[["  ", null, null, 0], ["#12", 2, null, 0], ["  Water the thyme too ", null, null, 0], ["[thyme]", 6, null, 0]],
+[["   ", null, null, 0], ["✓ Checks passing", 2, null, 0], ["  ", null, null, 0], ["+ Approved", 2, null, 0]],
+[],
+[["Created by you", null, null, 1]],
+[["  ", null, null, 0], ["#11", 2, null, 0], ["  A gate for the garden ", null, null, 0], ["[gate]", 6, null, 0]],
+[["   ", null, null, 0], ["- Checks pending", 3, null, 0]],
+[],
+[["Requesting a code review from you", null, null, 1]],
+[["  ", null, null, 0], ["You have no pull requests to review", 8, null, 0]]
+]}

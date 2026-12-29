@@ -1,0 +1,20 @@
+{
+  "name": "By the campfire", "icon": "mushroom",
+  "wares": [
+    { "pkg": "cava", "name": "cava", "hint": "Music as dancing bars", "word": "cava",
+      "why": "Put it in a corner while something plays. It suits this desktop well.", "try": "cava" },
+    { "pkg": "cmatrix", "name": "cmatrix", "hint": "Green rain", "word": "cmatrix",
+      "why": "You know the film. Press q to wake up.", "try": "cmatrix" },
+    { "pkg": "asciiquarium", "name": "asciiquarium", "hint": "A fish tank made of letters", "word": "asciiquarium",
+      "why": "Sharks, bubbles and a castle. Nothing to do but watch.", "try": "asciiquarium" },
+    { "pkg": "nethack", "name": "NetHack", "hint": "The oldest dungeon still open", "word": "nethack",
+      "why": "Nearly forty years deep, and it has thought of everything. You will die of something ridiculous.",
+      "mind": "When you die, you are dead. ? lists the keys.", "try": "nethack" },
+    { "pkg": "sl", "name": "sl", "hint": "For when you mistype ls", "word": "sl",
+      "why": "A steam engine comes through. It cannot be stopped.", "try": "sl" },
+    { "pkg": "cowsay", "name": "cowsay", "hint": "A cow with an opinion", "word": "cowsay",
+      "why": "Every message is better when a cow says it.", "try": "cowsay \"Good wares today\"" },
+    { "pkg": "lolcat", "name": "lolcat", "hint": "Rainbows for any text", "word": "lolcat",
+      "why": "Put it behind another command: \"fastfetch | lolcat\".", "try": "echo 'All the colours of the road' | lolcat" }
+  ]
+}

@@ -1,0 +1,19 @@
+#!/bin/bash
+# The Caravan's hand: the only part of it that runs as root, started through pkexec after you gave your password.
+# It can do three things, with packages from the repositories in /etc/pacman.conf, and nothing else:
+#   hand install PACKAGE    hand remove PACKAGE    hand update [PACKAGE]
+# install.sh copies it to /usr/local/lib/mosslight-caravan, where only root can change it.
+export PATH=/usr/bin LC_ALL=C.UTF-8
+umask 022
+cd / || exit 1
+[ $# -ge 1 ] && [ $# -le 2 ] || exit 64
+if [ $# = 2 ]; then
+  [[ $2 =~ ^[A-Za-z0-9@_+][A-Za-z0-9@._+-]*$ ]] || { echo "error: not a package: $2"; exit 64; }
+fi
+case "$1 $#" in
+  "install 2") exec pacman -S --needed --noconfirm -- "$2" ;;
+  "remove 2") exec pacman -Rs --noconfirm -- "$2" ;;
+  "update 1") exec pacman -Syu --noconfirm ;;
+  "update 2") exec pacman -Syu --needed --noconfirm -- "$2" ;;   # together: Arch does not support half an update
+esac
+exit 64

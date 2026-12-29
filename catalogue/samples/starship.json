@@ -1,0 +1,10 @@
+{"rows": [
+[["garden", 6, null, 1], [" on ", null, null, 0], [" main", 5, null, 1], [" ", null, null, 0], ["[!]", 1, null, 1], [" via ", null, null, 0], ["🐍 v3.14.10", 3, null, 1]],
+[["❯", 2, null, 1], [" git add water.py", null, null, 0]],
+[],
+[["garden", 6, null, 1], [" on ", null, null, 0], [" main", 5, null, 1], [" ", null, null, 0], ["[+]", 1, null, 1], [" via ", null, null, 0], ["🐍 v3.14.10", 3, null, 1]],
+[["❯", 2, null, 1], [" cd ../tales", null, null, 0]],
+[],
+[["~/tales", 6, null, 1]],
+[["❯", 2, null, 1]]
+]}

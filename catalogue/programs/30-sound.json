@@ -1,0 +1,32 @@
+{
+  "name": "Sound and film", "icon": "film",
+  "wares": [
+    { "pkg": "vlc", "name": "VLC", "hint": "Plays every film and song",
+      "why": "If a file can be played at all, this plays it. No codecs to hunt for.",
+      "mind": "On Arch some formats are parts of their own; it tells you when one is missing." },
+    { "pkg": "mpv", "name": "mpv", "hint": "A film, and nothing around it",
+      "why": "Opens in a blink, plays beautifully, stays out of the way. Everything is on the keyboard.",
+      "mind": "Hardly any buttons. Press ? to see the keys." },
+    { "pkg": "obs-studio", "name": "OBS Studio", "hint": "Record and stream the screen",
+      "why": "What nearly every streamer uses. Scenes, cameras and sound, mixed live.",
+      "mind": "Pick \"Screen Capture (PipeWire)\" as the source on this desktop." },
+    { "pkg": "kdenlive", "name": "Kdenlive", "hint": "Cut films",
+      "why": "A proper editor with many tracks, friendly enough for a first holiday film.",
+      "mind": "Save often; long projects ask a lot of the computer." },
+    { "pkg": "audacity", "name": "Audacity", "hint": "Record and cut sound",
+      "why": "For podcasts, voices and old tapes. Has done one thing well for twenty-five years.",
+      "mind": "Usage statistics can be switched off in its preferences." },
+    { "pkg": "easyeffects", "name": "Easy Effects", "hint": "Better sound for everything that plays",
+      "why": "Equaliser, compressor and noise reduction for speakers and microphone alike.",
+      "mind": "Costs a little processor time for as long as it is on." },
+    { "pkg": "strawberry", "name": "Strawberry", "hint": "Your own music, well kept",
+      "why": "For people with real albums: tags, covers, lyrics, and playback without a gap.",
+      "mind": "Made for files on disk rather than for streaming." },
+    { "pkg": "spotify-launcher", "name": "Spotify", "hint": "Streamed music", "closed": true,
+      "why": "The official program, fetched and checked by a small open launcher.",
+      "mind": "Closed source, and needs an account. The first start downloads it from Spotify." },
+    { "pkg": "handbrake", "name": "HandBrake", "hint": "Turn films into smaller or friendlier files",
+      "why": "Choose a device from the list, press start. The details are there if you want them.",
+      "mind": "Converting keeps every core busy. Give it an evening." }
+  ]
+}

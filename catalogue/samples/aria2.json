@@ -1,0 +1,10 @@
+{"rows": [
+[["~ >", 2, null, 0], [" aria2c -x4 https://example.org/atlas.iso", null, null, 0]],
+[],
+[["[#2089b0 1.1GiB/2.4GiB(46%) CN:4 DL:", 6, null, 0], ["38MiB", 2, null, 0], [" ETA:", 6, null, 0], ["35s", 3, null, 0], ["]", 6, null, 0]],
+[["-------------------------------------------------", 8, null, 0]],
+[["Download Results:", null, null, 0]],
+[["gid   |stat|avg speed  |path", null, null, 0]],
+[["======+====+===========+=========================", 8, null, 0]],
+[["2089b0|", null, null, 0], ["OK", 2, null, 0], ["  |  37MiB/s  |~/atlas.iso", null, null, 0]]
+]}

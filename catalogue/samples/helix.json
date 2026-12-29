@@ -1,0 +1,14 @@
+{"rows": [
+[["  ", null, null, 0], ["  1", "#7f7f7f", null, 0], ["  ", null, null, 0], ["from", "#cd00cd", null, 0], [" ", "#7f7f7f", null, 0], ["datetime", "#cd00cd", null, 0], [" ", "#7f7f7f", null, 0], ["import", "#cd00cd", null, 0], [" ", "#7f7f7f", null, 0], ["date", "#cd00cd", null, 0]],
+[["  ", null, null, 0], ["  2", "#7f7f7f", null, 0]],
+[["  ", null, null, 0], ["  3", "#ffffff", null, 1], [" ", null, null, 0], ["▍", "#cdcd00", null, 0], ["THIRST", "#ffffff", "#0000ee", 0], [" ", 0, "#ffffff", 0], ["=", null, null, 0], [" ", "#7f7f7f", null, 0], ["{", null, null, 0], ["\"moonroot\"", "#00cd00", null, 0], [":", null, null, 0], [" ", "#7f7f7f", null, 0], ["1", "#cdcd00", null, 0], [",", null, null, 0], [" ", "#7f7f7f", null, 0], ["\"thyme\"", "#00cd00", null, 0], [":", null, null, 0], [" ", "#7f7f7f", null, 0], ["3", "#cdcd00", null, 0], ["}", null, null, 0]],
+[["  ", null, null, 0], ["  4", "#7f7f7f", null, 0]],
+[["  ", null, null, 0], ["  5", "#7f7f7f", null, 0]],
+[["  ", null, null, 0], ["  6", "#7f7f7f", null, 0], ["  ", null, null, 0], ["def", "#cd00cd", null, 0], [" ", "#7f7f7f", null, 0], ["due", "#0000ee", null, 0], ["(", null, null, 0], ["plant", "#cd0000", null, 0], [",", null, null, 0], [" ", "#7f7f7f", null, 0], ["last", "#cd0000", null, 0], ["):", null, null, 0]],
+[["  ", null, null, 0], ["  7", "#7f7f7f", null, 0], ["  ", null, null, 0], ["    ", "#7f7f7f", null, 0], ["\"\"\"Is", "#00cd00", null, 0], [" ", "#7f7f7f", null, 0], ["it", "#00cd00", null, 0], [" ", "#7f7f7f", null, 0], ["time", "#00cd00", null, 0], [" ", "#7f7f7f", null, 0], ["again?\"\"\"", "#00cd00", null, 0]],
+[["  ", null, null, 0], ["  8", "#7f7f7f", null, 0], ["  ", null, null, 0], ["    ", "#7f7f7f", null, 0], ["days", "#cd0000", null, 0], [" ", "#7f7f7f", null, 0], ["=", null, null, 0], [" ", "#7f7f7f", null, 0], ["(", null, null, 0], ["date", "#cd0000", null, 0], [".", null, null, 0], ["today", "#0000ee", null, 0], ["()", null, null, 0], [" ", "#7f7f7f", null, 0], ["-", null, null, 0], [" ", "#7f7f7f", null, 0], ["last", "#cd0000", null, 0], [").", null, null, 0], ["days", "#00cd00", null, 0]],
+[["  ", null, null, 0], ["  9", "#7f7f7f", null, 0], ["  ", null, null, 0], ["    ", "#7f7f7f", null, 0], ["return", "#cd00cd", null, 0], [" ", "#7f7f7f", null, 0], ["days", "#cd0000", null, 0], [" ", "#7f7f7f", null, 0], [">=", null, null, 0], [" ", "#7f7f7f", null, 0], ["THIRST", "#cdcd00", null, 0], ["[", null, null, 0], ["plant", "#cd0000", null, 0], ["]", null, null, 0]],
+[["  ", null, null, 0], ["  ~", "#7f7f7f", null, 0]],
+[],
+[[" NOR   garden/water.py                 1 sel  3:7 ", "#000000", "#ffffff", 0]]
+]}

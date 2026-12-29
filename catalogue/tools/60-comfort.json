@@ -1,0 +1,23 @@
+{
+  "name": "Comfort and care", "icon": "candle",
+  "wares": [
+    { "pkg": "tealdeer", "name": "tealdeer", "hint": "The short version of every manual", "word": "tldr",
+      "why": "\"tldr tar\" shows five examples in place of forty pages.",
+      "mind": "Fetches its pages the first time.", "try": "tldr --update && tldr tar" },
+    { "pkg": "starship", "name": "Starship", "hint": "A prompt that knows where you are", "word": "starship",
+      "why": "Git, languages and running time in one line, fast, and the same in every shell.",
+      "mind": "Takes the place of the Mosslight prompts for as long as it is on.",
+      "hook": { "about": "Use it as the prompt", "sh": "eval \"$(starship init bash)\"" } },
+    { "pkg": "fish", "name": "fish", "hint": "A shell that finishes your sentences", "word": "fish",
+      "why": "Suggests as you type and colours mistakes before you press Enter, with nothing to set up.",
+      "mind": "Its language differs from bash, so some snippets from the web will not run.", "try": "fish" },
+    { "pkg": "ouch", "name": "ouch", "hint": "Pack and unpack anything", "word": "ouch",
+      "why": "\"ouch decompress thing.whatever\". No more looking up the letters for tar.", "try": "ouch --help" },
+    { "pkg": "pass", "name": "pass", "hint": "Passwords as plain encrypted files", "word": "pass",
+      "why": "Small, old and honest: each password a file, locked with your GPG key, kept in git if you like.",
+      "mind": "Needs a GPG key first.", "try": "pass help" },
+    { "pkg": "restic", "name": "restic", "hint": "Backups you can rely on", "word": "restic",
+      "why": "Encrypted, quick, and it stores nothing twice. To a disk, a server or the cloud.",
+      "mind": "A lost password means a lost backup. Practise restoring once.", "try": "restic help" }
+  ]
+}

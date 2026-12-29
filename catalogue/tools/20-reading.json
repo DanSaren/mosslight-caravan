@@ -1,0 +1,24 @@
+{
+  "name": "Reading and writing", "icon": "book",
+  "wares": [
+    { "pkg": "bat", "name": "bat", "hint": "Look at a file in colour", "word": "bat",
+      "why": "cat with wings: line numbers, colours for every language, and what changed since the last commit.",
+      "try": "bat ~/.bashrc" },
+    { "pkg": "glow", "name": "Glow", "hint": "Read Markdown as it was meant", "word": "glow",
+      "why": "Turns a README full of asterisks into a page worth reading.", "try": "glow" },
+    { "pkg": "jq", "name": "jq", "hint": "Take JSON apart", "word": "jq",
+      "why": "Pulls the one value you need out of a wall of brackets. Scripts everywhere lean on it.",
+      "mind": "Its language is small but odd. \"jq .\" alone is already worth it.", "try": "jq --help" },
+    { "pkg": "micro", "name": "micro", "hint": "An editor that needs no manual", "word": "micro",
+      "why": "Ctrl+S saves, Ctrl+C copies, the mouse works. The friendliest way to edit in a terminal.", "try": "micro" },
+    { "pkg": "neovim", "name": "Neovim", "hint": "The editor people build a home in", "word": "nvim",
+      "why": "Vim, renewed, with an endless world of plugins. Your hands will not want anything else.",
+      "mind": "Steep. Type :Tutor first, and :q to leave.", "try": "nvim +Tutor" },
+    { "pkg": "helix", "name": "Helix", "hint": "A modern editor, ready as it comes", "word": "helix",
+      "why": "Code help, search and several cursors without a single plugin.",
+      "mind": "Keys differ from Vim: select first, then act.", "try": "helix --tutor" },
+    { "pkg": "sd", "name": "sd", "hint": "Find and replace, spelled simply", "word": "sd",
+      "why": "\"sd before after file\" does what it says. No slashes, no riddles.",
+      "mind": "Changes files at once. Add -p to see first.", "try": "sd --help" }
+  ]
+}

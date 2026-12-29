@@ -1,0 +1,25 @@
+# On every change, and every Monday: Arch moves on, and packages are renamed or dropped.
+name: check
+on:
+  push: { branches: [main] }
+  pull_request:
+  schedule: [{ cron: "0 6 * * 1" }]
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    timeout-minutes: 15
+    steps:
+      - run: pacman -Syu --noconfirm git python shellcheck libxml2
+      - uses: actions/checkout@v7
+      - name: The shop list, the scripts and the engine
+        run: |
+          useradd -m hero && chown -R hero: .
+          runuser -u hero -- tests/check.sh
+      - name: The real thing, with a small package
+        # as root there is nobody to ask for a password, so this is the root part by itself
+        run: |
+          root/hand install sl && pacman -Q sl
+          root/hand remove sl && ! pacman -Q sl

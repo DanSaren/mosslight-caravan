@@ -1,0 +1,21 @@
+{
+  "name": "Watching the machine", "icon": "gauge",
+  "wares": [
+    { "pkg": "btop", "name": "btop", "hint": "The whole computer on one screen", "word": "btop",
+      "why": "Processor, memory, network and programs, drawn so well that you will leave it open.", "try": "btop" },
+    { "pkg": "fastfetch", "name": "fastfetch", "hint": "Introduces your computer", "word": "fastfetch",
+      "why": "Your system on one card. Every good screenshot of a desktop begins with it.", "try": "fastfetch" },
+    { "pkg": "dust", "name": "dust", "hint": "Which folder is eating the disk", "word": "dust",
+      "why": "Goes straight to the large ones and draws a bar beside each.", "try": "dust -d 2" },
+    { "pkg": "duf", "name": "duf", "hint": "How full every drive is", "word": "duf",
+      "why": "df for human eyes: a tidy table with a bar for each drive.", "try": "duf" },
+    { "pkg": "ncdu", "name": "ncdu", "hint": "Walk through what fills the disk", "word": "ncdu",
+      "why": "Sort by size, step into folders, clear up as you go.",
+      "mind": "d deletes for real, after asking.", "try": "ncdu" },
+    { "pkg": "nvtop", "name": "nvtop", "hint": "Watch the graphics card work", "word": "nvtop",
+      "why": "For cards of every make: load, memory, and which program is to blame.",
+      "mind": "Has nothing to show in a virtual machine.", "try": "nvtop" },
+    { "pkg": "hyperfine", "name": "hyperfine", "hint": "Which command is faster?", "word": "hyperfine",
+      "why": "Runs both many times and tells you, with the doubt included.", "try": "hyperfine 'ls ~' 'find ~ -maxdepth 1'" }
+  ]
+}

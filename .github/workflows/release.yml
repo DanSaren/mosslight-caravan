@@ -1,0 +1,16 @@
+# A tag like v1.2.3 becomes a release, described by its part of CHANGELOG.md. Tags are made by tools/release.sh.
+name: release
+on:
+  push: { tags: ["v*"] }
+permissions: { contents: write }
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - env: { GH_TOKEN: "${{ github.token }}", TAG: "${{ github.ref_name }}" }
+        run: |
+          test "v$(cat VERSION)" = "$TAG"
+          awk -v v="${TAG#v}" '/^## /{on = ($2 == v); next} on' CHANGELOG.md > notes.md
+          printf '\nMosslight fetches it with: `mosslight-update`\n' >> notes.md
+          gh release create "$TAG" --verify-tag --title "Caravan ${TAG#v}" --notes-file notes.md

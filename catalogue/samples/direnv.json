@@ -1,0 +1,10 @@
+{"rows": [
+[["~ >", 2, null, 0], [" cd garden", null, null, 0]],
+[["direnv: loading ~/garden/.envrc", null, null, 0]],
+[["direnv: export +SEASON", null, null, 0]],
+[["~ >", 2, null, 0], [" echo $SEASON", null, null, 0]],
+[["spring", null, null, 0]],
+[["~ >", 2, null, 0], [" cd ..", null, null, 0]],
+[["direnv: unloading", null, null, 0]],
+[["~ >", 2, null, 0], [" echo $SEASON", null, null, 0]]
+]}

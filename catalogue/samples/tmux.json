@@ -1,0 +1,15 @@
+{"rows": [
+[["# The garden book        ", null, null, 0], ["│", 7, null, 0], ["garden", null, null, 0]],
+[["                         ", null, null, 0], ["│", 7, null, 0], ["lantern.txt", null, null, 0]],
+[["What grows here, and **wh", null, null, 0], ["│", 7, null, 0], ["maps", null, null, 0]],
+[["o** waters it.           ", null, null, 0], ["│", 7, null, 0], ["note", null, null, 0]],
+[["                         ", null, null, 0], ["│", 7, null, 0], ["tales", null, null, 0]],
+[["- Moonroot, by the wall  ", null, null, 0], ["│", 7, null, 0]],
+[["- Two kinds of *thyme*   ", null, null, 0], ["├────────────────────────", 2, null, 0]],
+[["- A pear tree that thinks", null, null, 0], ["│", 2, null, 0], ["Meet the smith at dusk.", null, null, 0]],
+[[" it is an oak            ", null, null, 0], ["│", 2, null, 0], ["Bring the copper key,", null, null, 0]],
+[["                         ", null, null, 0], ["│", 2, null, 0], ["and the copper kettle.", null, null, 0]],
+[["> Water in the evening.  ", null, null, 0], ["│", 2, null, 0]],
+[["                         ", null, null, 0], ["│", 2, null, 0]],
+[["[0] 0:bash*               \"hollow\" 02:35 29-Dec-26", 0, 2, 0]]
+]}

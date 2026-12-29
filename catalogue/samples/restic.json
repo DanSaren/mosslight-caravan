@@ -1,0 +1,9 @@
+{"rows": [
+[["~ >", 2, null, 0], [" restic backup tales maps", null, null, 0]],
+[["no parent snapshot found, will read all files", null, null, 0]],
+[["Files:           7 new,     0 changed,     0 unmod", null, null, 0]],
+[["Dirs:            3 new,     0 changed,     0 unmod", null, null, 0]],
+[["Added to the repository: 130.005 KiB (2.528 KiB st", null, null, 0]],
+[["processed 7 files, 126.396 KiB in 0:00", null, null, 0]],
+[["snapshot af6ad853 saved", null, null, 0]]
+]}

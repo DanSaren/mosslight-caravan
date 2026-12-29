@@ -1,0 +1,15 @@
+{"rows": [
+[["[robin@hollow ~]$ cat note", null, null, 0]],
+[["Meet the smith at dusk.", null, null, 0]],
+[["Bring the copper key,", null, null, 0]],
+[["and the copper kettle.", null, null, 0]],
+[["[robin@hollow ~]$", null, null, 0]],
+[],
+[],
+[],
+[],
+[],
+[],
+[],
+[[" Zellij (awesome-bee)", "#d7d7d7", "#0b0b0b", 1], [" NORMAL ", "#96dc5a", "#0b0b0b", 1], [" robin@hollow:~ ", "#0b0b0b", "#96dc5a", 1], ["", "#96dc5a", "#0b0b0b", 1], ["   ", "#0b0b0b", "#0b0b0b", 0]]
+]}

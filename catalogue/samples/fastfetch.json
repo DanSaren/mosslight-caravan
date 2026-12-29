@@ -1,0 +1,9 @@
+{"rows": [
+[["      /\\", 6, null, 1], ["          ", null, null, 0], ["robin", 6, null, 1], ["@", null, null, 0], ["hollow", 6, null, 1]],
+[["     /  \\", 6, null, 1], ["         ------------", null, null, 0]],
+[["    /    \\", 6, null, 1], ["        ", null, null, 0], ["OS", 6, null, 1], [": Arch Linux x86_64", null, null, 0]],
+[["   /      \\", 6, null, 1], ["       ", null, null, 0], ["Shell", 6, null, 1], [": bash 5.3.20", null, null, 0]],
+[["  /   ,,   \\", 6, null, 1], ["      ", null, null, 0], ["Terminal", 6, null, 1], [": xterm-256color", null, null, 0]],
+[[" /   |  |   \\", 6, null, 1], ["     ", null, null, 0], ["Locale", 6, null, 1], [": C.UTF-8", null, null, 0]],
+[["/_-''    ''-_\\", 6, null, 1]]
+]}

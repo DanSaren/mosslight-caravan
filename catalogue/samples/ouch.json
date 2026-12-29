@@ -1,0 +1,15 @@
+{"rows": [
+[["~ >", 2, null, 0], [" ouch compress tales maps trip.zip", null, null, 0]],
+[["~ >", 2, null, 0], [" ouch list --tree trip.zip", null, null, 0]],
+[["Archive: \"trip.zip\"", null, null, 0]],
+[["├── ", null, null, 0], ["tales", "#5c5cff", null, 1]],
+[["│  ├── old-song.txt", null, null, 0]],
+[["│  ├── ", null, null, 0], ["north", "#5c5cff", null, 1]],
+[["│  │  ├── the-bear.txt", null, null, 0]],
+[["│  │  └── winter-road.txt", null, null, 0]],
+[["│  └── lantern-keeper.txt", null, null, 0]],
+[["└── ", null, null, 0], ["maps", "#5c5cff", null, 1]],
+[["   ├── coast.png", null, null, 0]],
+[["   ├── hills.png", null, null, 0]],
+[["   └── road.json", null, null, 0]]
+]}

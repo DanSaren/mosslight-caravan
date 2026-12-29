@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Mosslight Caravan</vendor>
+  <vendor_url>https://github.com/DanSaren/mosslight-caravan</vendor_url>
+  <action id="io.github.dansaren.mosslight-caravan.hand">
+    <description>Install, remove and update packages</description>
+    <message>The Caravan wants to change what is installed on this computer.</message>
+    <icon_name>package-x-generic</icon_name>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <!-- the password is good for a few minutes, for this one program only -->
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/local/lib/mosslight-caravan/hand</annotate>
+  </action>
+</policyconfig>

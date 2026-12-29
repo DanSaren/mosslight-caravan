@@ -1,0 +1,26 @@
+{
+  "name": "Keeping safe", "icon": "shield",
+  "wares": [
+    { "pkg": "keepassxc", "name": "KeePassXC", "hint": "Passwords, in a vault of your own",
+      "why": "One encrypted file on your disk. No account, no cloud, nothing to be broken into elsewhere.",
+      "mind": "Copies and syncing are up to you. Lose the file or the main password, and it is gone." },
+    { "pkg": "bitwarden", "name": "Bitwarden", "hint": "Passwords on every device",
+      "why": "Open source, checked by outsiders every year, and the same on phone and computer.",
+      "mind": "Needs an account. The vault lies encrypted on their servers." },
+    { "pkg": "timeshift", "name": "Timeshift", "hint": "Take the system back to yesterday",
+      "why": "Snapshots of the system before you try something bold. The save point of this game.",
+      "mind": "Leaves your own files out unless told otherwise. Schedules need the cronie service." },
+    { "pkg": "veracrypt", "name": "VeraCrypt", "hint": "Locked containers and drives",
+      "why": "Encrypts a file or a whole USB stick, and opens it on Windows and Mac too.",
+      "mind": "There is no way back in without the password." },
+    { "pkg": "proton-vpn-gtk-app", "name": "Proton VPN", "hint": "A private road to the internet",
+      "why": "From a company with a good name in privacy, with a free plan that sells nothing about you.",
+      "mind": "Needs an account. The free plan chooses the country for you." },
+    { "pkg": "gnome-disk-utility", "name": "Disks", "hint": "Drives, partitions and USB sticks",
+      "why": "Shows the health of a drive, formats sticks, and writes system images to them.",
+      "mind": "Formatting cannot be undone. Look twice at the name of the drive." },
+    { "pkg": "filelight", "name": "Filelight", "hint": "What is filling the disk",
+      "why": "Your disk as a ring of coloured slices. The large slice is the answer.",
+      "mind": "Only look, then delete in Files." }
+  ]
+}

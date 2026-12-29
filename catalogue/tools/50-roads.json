@@ -1,0 +1,19 @@
+{
+  "name": "On the road", "icon": "net",
+  "wares": [
+    { "pkg": "yt-dlp", "name": "yt-dlp", "hint": "Save videos from the web", "word": "yt-dlp",
+      "why": "From YouTube and a thousand others, in the quality you ask for.",
+      "mind": "Mind what you may keep. Update it when a site stops working.", "try": "yt-dlp --help | less" },
+    { "pkg": "aria2", "name": "aria2", "hint": "Downloads that do not give up", "word": "aria2c",
+      "why": "Fetches from several places at once and goes on where it was cut off.", "try": "aria2c --help" },
+    { "pkg": "croc", "name": "croc", "hint": "Send a file to anyone, with three words", "word": "croc",
+      "why": "\"croc send photo.jpg\", read the code over the phone, done. Encrypted from end to end.",
+      "mind": "Passes through a public relay, which cannot read it.", "try": "croc --help" },
+    { "pkg": "mtr", "name": "mtr", "hint": "Where on the way the connection breaks", "word": "mtr",
+      "why": "Shows every station between you and a server, and which of them stumbles.", "try": "mtr archlinux.org" },
+    { "pkg": "gping", "name": "gping", "hint": "Ping, as a curve", "word": "gping",
+      "why": "See a bad connection rather than read it. Several servers at once, each in its colour.", "try": "gping archlinux.org" },
+    { "pkg": "xh", "name": "xh", "hint": "Talk to web services", "word": "xh",
+      "why": "Short to type, coloured to read. curl for people who test an API ten times an hour.", "try": "xh --help" }
+  ]
+}

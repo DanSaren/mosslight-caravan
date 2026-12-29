@@ -1,0 +1,14 @@
+{"rows": [
+[["lantern-keeper.txt", 5, null, 0]],
+[["1", 2, null, 0], [":The keeper lit the first ", null, null, 0], ["lantern", 1, null, 1], [" at noon.", null, null, 0]],
+[["3", 2, null, 0], [":The keeper lit the first ", null, null, 0], ["lantern", 1, null, 1], [" at noon.", null, null, 0]],
+[["5", 2, null, 0], [":The keeper lit the first ", null, null, 0], ["lantern", 1, null, 1], [" at noon.", null, null, 0]],
+[],
+[["north/winter-road.txt", 5, null, 0]],
+[["1", 2, null, 0], [":One ", null, null, 0], ["lantern", 1, null, 1], [" for every mile, and snow between.", null, null, 0]],
+[["2", 2, null, 0], [":One ", null, null, 0], ["lantern", 1, null, 1], [" for every mile, and snow between.", null, null, 0]],
+[["3", 2, null, 0], [":One ", null, null, 0], ["lantern", 1, null, 1], [" for every mile, and snow between.", null, null, 0]],
+[],
+[["old-song.txt", 5, null, 0]],
+[["1", 2, null, 0], [":", null, null, 0], ["Lantern", 1, null, 1], [", ", null, null, 0], ["lantern", 1, null, 1], [", who goes there?", null, null, 0]]
+]}

@@ -1,0 +1,14 @@
+{"rows": [
+[[" ", 4, null, 0], ["│", 7, null, 0], [" ", 4, null, 0], [" ", "#03a9f4", null, 0], ["north                            ", 4, null, 0], ["│", 7, null, 0], ["The keeper", null, null, 0]],
+[[" ", 4, null, 0], ["│", 7, null, 0], ["", null, null, 0], ["󰈙 lantern-keeper.txt              ", 0, 7, 0], ["", null, null, 0], ["│", 7, null, 0], ["Nobody aske", null, null, 0]],
+[["", 4, null, 0], ["│", 7, null, 0], [" ", null, null, 0], ["󰈙 ", "#89e051", null, 0], ["old-song.txt                     ", null, null, 0], ["│", 7, null, 0], ["The keeper", null, null, 0]],
+[[" ", null, null, 0], ["│", 7, null, 0], ["                                    ", null, null, 0], ["│", 7, null, 0], ["Nobody aske", null, null, 0]],
+[[" ", null, null, 0], ["│", 7, null, 0], ["                                    ", null, null, 0], ["│", 7, null, 0], ["The keeper", null, null, 0]],
+[[" ", null, null, 0], ["│", 7, null, 0], ["                                    ", null, null, 0], ["│", 7, null, 0], ["Nobody aske", null, null, 0]],
+[[" ", null, null, 0], ["│", 7, null, 0], ["                                    ", null, null, 0], ["│", 7, null, 0], ["The keeper", null, null, 0]],
+[[" ", null, null, 0], ["│", 7, null, 0], ["                                    ", null, null, 0], ["│", 7, null, 0], ["Nobody aske", null, null, 0]],
+[[" ", null, null, 0], ["│", 7, null, 0], ["                                    ", null, null, 0], ["│", 7, null, 0], ["The keeper", null, null, 0]],
+[[" ", null, null, 0], ["│", 7, null, 0], ["                                    ", null, null, 0], ["│", 7, null, 0], ["Nobody aske", null, null, 0]],
+[[" ", null, null, 0], ["│", 7, null, 0], ["                                    ", null, null, 0], ["│", 7, null, 0], ["The keeper", null, null, 0]],
+[["40B ", 4, 7, 0], ["", 7, null, 0], [" lantern-keeper.txt                 ", null, null, 0], ["-", 8, null, 0], ["r", 3, null, 0], ["w", 1, null, 0], ["-", 8, null, 0], ["r", 3, null, 0], ["--", 8, null, 0], ["r", 3, null, 0], ["-", 8, null, 0]]
+]}

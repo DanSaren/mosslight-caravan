@@ -1,0 +1,9 @@
+{"rows": [
+[["~ >", 2, null, 0], [" yt-dlp https://example.org/kettle-song", null, null, 0]],
+[],
+[["[", null, null, 0], ["example", 3, null, 0], ["] kettle-song: Downloading webpage", null, null, 0]],
+[["[", null, null, 0], ["info", 3, null, 0], ["] kettle-song: Downloading 1 format: 1080p", null, null, 0]],
+[["[download] Destination: Kettle Song.mp4", null, null, 0]],
+[["[download] ", null, null, 0], [" 64.2%", 6, null, 0], [" of  84.10MiB at ", null, null, 0], [" 9.41MiB/s", 2, null, 0]],
+[["           ETA ", null, null, 0], ["00:03", 3, null, 0]]
+]}

@@ -1,0 +1,13 @@
+{"rows": [
+[["~ >", 2, null, 0], [" pass", null, null, 0]],
+[["Password Store", null, null, 0]],
+[["├── ", null, null, 0], ["garden", 4, null, 0]],
+[["│   └── gate", null, null, 0]],
+[["├── ", null, null, 0], ["letters", 4, null, 0]],
+[["│   ├── harbour", null, null, 0]],
+[["│   └── hill-gate", null, null, 0]],
+[["└── kettle", null, null, 0]],
+[["~ >", 2, null, 0], [" pass -c letters/harbour", null, null, 0]],
+[["Copied letters/harbour to clipboard.", null, null, 0]],
+[["Will clear in 45 seconds.", null, null, 0]]
+]}

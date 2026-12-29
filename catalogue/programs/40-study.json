@@ -1,0 +1,32 @@
+{
+  "name": "Study and work", "icon": "quill",
+  "wares": [
+    { "pkg": "libreoffice-fresh", "picture": "startcenter", "name": "LibreOffice", "hint": "Letters, tables and slides",
+      "why": "A whole office that opens Word, Excel and PowerPoint files, and belongs to nobody.",
+      "mind": "Complicated Word layouts can shift a little." },
+    { "pkg": "obsidian", "name": "Obsidian", "hint": "Notes that link to each other", "closed": true,
+      "why": "Your notes are plain text files in your own folder, so they outlive the program.",
+      "mind": "The program is closed source, though free to use. Its community plugins are not checked." },
+    { "pkg": "okular", "name": "Okular", "hint": "Read, mark and sign documents",
+      "why": "PDF, e-books and scans, with highlights and notes that others can see too.",
+      "mind": "Brings some of KDE along." },
+    { "pkg": "xournalpp", "name": "Xournal++", "hint": "Handwritten notes, also on top of a PDF",
+      "why": "The paper notebook for a pen or tablet. Fill in forms, scribble on lecture slides.",
+      "mind": "Works with a mouse, but a pen is what it is for." },
+    { "pkg": "calibre", "picture": "gui", "name": "calibre", "hint": "A library for e-books",
+      "why": "Sorts, converts and sends books to nearly every reader there is.",
+      "mind": "Plain to look at. It keeps its own copy of every book." },
+    { "pkg": "foliate", "name": "Foliate", "hint": "A quiet place to read e-books",
+      "why": "Lovely pages, bookmarks and a dictionary, and nothing else on the screen.",
+      "mind": "Only reads. To sort a large library, take calibre." },
+    { "pkg": "zotero", "name": "Zotero", "hint": "Keeps sources and citations",
+      "why": "Collects papers from the browser with one click and writes the bibliography for you.",
+      "mind": "Syncing attached files is free up to 300 MB." },
+    { "pkg": "anki", "name": "Anki", "hint": "Cards that come back just before you forget",
+      "why": "The honest way to learn a language or an exam by heart, minutes a day.",
+      "mind": "It works if you turn up daily. Its looks have not changed since school." },
+    { "pkg": "gnucash", "name": "GnuCash", "hint": "Household and small-business books",
+      "why": "Real double-entry bookkeeping, on your own disk, with nobody looking over your shoulder.",
+      "mind": "Read the first chapter of its guide before the first entry." }
+  ]
+}

@@ -1,0 +1,15 @@
+{"rows": [
+[["README.md", 3, null, 0]],
+[["garden/", 6, null, 0], ["beds.toml", null, null, 0]],
+[["garden/", 6, null, 0], ["justfile", null, null, 0]],
+[["garden/", 6, null, 0], ["notes.md", 3, null, 0]],
+[["garden/", 6, null, 0], ["water.py", 2, null, 0]],
+[["lantern.txt", null, null, 0]],
+[["maps/", 6, null, 0], ["coast.png", 5, null, 0]],
+[["maps/", 6, null, 0], ["hills.png", 5, null, 0]],
+[["maps/", 6, null, 0], ["road.json", null, null, 0]],
+[["note", null, null, 0]],
+[["tales/", 6, null, 0], ["lantern-keeper.txt", null, null, 0]],
+[["tales/north/", 6, null, 0], ["the-bear.txt", null, null, 0]],
+[["tales/north/", 6, null, 0], ["winter-road.txt", null, null, 0]]
+]}

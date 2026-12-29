@@ -1,0 +1,14 @@
+{"rows": [
+[[" ", null, null, 0], ["30k", 2, null, 1], [" ", null, null, 0], ["29.12", 4, null, 0], [" ", null, null, 0], ["garden", 4, null, 1]],
+[["128k", 2, null, 1], [" ", null, null, 0], ["29.12", 4, null, 0], [" ", null, null, 0], ["maps", 4, null, 1]],
+[["1.3k", 2, null, 1], [" ", null, null, 0], ["29.12", 4, null, 0], [" ", null, null, 0], ["tales", 4, null, 1]],
+[[" ", null, null, 0], ["197", 2, null, 0], [" ", null, null, 0], ["29.12", 4, null, 0], [" lantern.txt", null, null, 0]],
+[["  ", null, null, 0], ["69", 2, null, 0], [" ", null, null, 0], ["29.12", 4, null, 0], [" note", null, null, 0]],
+[[" ", null, null, 0], ["171", 2, null, 0], [" ", null, null, 0], ["29.12", 4, null, 0], [" ", null, null, 0], ["README.md", 3, null, 1]],
+[],
+[["  ", null, null, 0], ["-", 8, null, 1], [" ", null, null, 0], ["-", 8, null, 1], ["M", 4, null, 0], [" ", null, null, 0], [".", 4, null, 1]],
+[[" ", null, null, 0], ["35", 2, null, 0], [" ", null, null, 0], ["--", 8, null, 1], [" ", null, null, 0], ["├── ", 8, null, 1], ["beds.toml", null, null, 0]],
+[["116", 2, null, 0], [" ", null, null, 0], ["--", 8, null, 1], [" ", null, null, 0], ["├── ", 8, null, 1], ["justfile", 3, null, 1]],
+[[" ", null, null, 0], ["28", 2, null, 0], [" ", null, null, 0], ["--", 8, null, 1], [" ", null, null, 0], ["├── ", 8, null, 1], ["notes.md", null, null, 0]],
+[["187", 2, null, 0], [" ", null, null, 0], ["-", 8, null, 1], ["M", 4, null, 0], [" ", null, null, 0], ["└── ", 8, null, 1], ["water.py", 3, null, 1]]
+]}

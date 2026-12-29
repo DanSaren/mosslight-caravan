@@ -1,0 +1,23 @@
+{
+  "name": "Making things", "icon": "hammer",
+  "wares": [
+    { "pkg": "code", "name": "Code - OSS", "hint": "The open build of Visual Studio Code",
+      "why": "The editor most programmers know, without Microsoft's branding and tracking.",
+      "mind": "Extensions come from Open VSX, so a few of Microsoft's own are missing." },
+    { "pkg": "zed", "name": "Zed", "hint": "A code editor that keeps up with you",
+      "why": "Written for speed. Opens at once and stays smooth in large projects.",
+      "mind": "Needs Vulkan, so a real graphics card. Its AI features send code away if you use them." },
+    { "pkg": "kate", "name": "Kate", "hint": "A text editor that grew up",
+      "why": "Light like a notepad, with projects, a terminal and code help when you need them.",
+      "mind": "Brings some of KDE along." },
+    { "pkg": "godot", "name": "Godot", "hint": "Make your own game",
+      "why": "A complete game engine in one small program, and what you make is entirely yours.",
+      "mind": "Consoles need help from other companies." },
+    { "pkg": "meld", "name": "Meld", "hint": "See what changed between two files",
+      "why": "Two versions side by side, with arrows to carry changes across.",
+      "mind": "Slow with very large files." },
+    { "pkg": "virt-manager", "name": "Virtual Machine Manager", "hint": "Computers inside your computer",
+      "why": "Runs Windows or another Linux at close to full speed, with tools the servers use.",
+      "mind": "Also needs qemu-desktop, and the libvirtd service switched on." }
+  ]
+}

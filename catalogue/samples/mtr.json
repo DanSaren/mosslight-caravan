@@ -1,0 +1,11 @@
+{"rows": [
+[["            My traceroute", null, null, 1]],
+[["hollow -> archlinux.org", null, null, 0]],
+[["                       Loss%  Snt  Avg  Best  Wrst", null, null, 1]],
+[[" 1. gateway             ", null, null, 0], ["0.0%", 2, null, 0], ["   24  0.6   0.4   1.9", null, null, 0]],
+[[" 2. 192.0.2.1           ", null, null, 0], ["0.0%", 2, null, 0], ["   24  4.8   3.9   9.2", null, null, 0]],
+[[" 3. 198.51.100.17       ", null, null, 0], ["4.2%", 3, null, 0], ["   24 11.3   9.8  31.0", null, null, 0]],
+[[" 4. 198.51.100.40       ", null, null, 0], ["0.0%", 2, null, 0], ["   24 12.1  10.9  18.4", null, null, 0]],
+[[" 5. 203.0.113.9        ", null, null, 0], ["12.5%", 1, null, 0], ["   24 38.7  22.0  96.3", null, null, 0]],
+[[" 6. archlinux.org       ", null, null, 0], ["0.0%", 2, null, 0], ["   24 23.5  22.1  27.8", null, null, 0]]
+]}

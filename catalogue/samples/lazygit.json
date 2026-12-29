@@ -1,0 +1,15 @@
+{"rows": [
+[["╭─[1]─Status────────────────────────╮╭─[0]─Unstage", null, null, 0]],
+[["│garden → main                      ││", null, null, 0], ["water.py", "#ffd75f", null, 1], [" ", null, null, 0], ["───", "#ffd75f", null, 0]],
+[["╰───────────────────────────────────╯│", null, null, 0]],
+[["╭─[2]─Files ", 2, null, 1], ["- Worktrees - Submodule", null, null, 0], ["─╮", 2, null, 1], ["│", null, null, 0], ["water.py@1", "#5fafff", null, 1]],
+[["│", 2, null, 1], ["─── Unstaged changes", 5, null, 0], ["               ", null, null, 0], ["│", 2, null, 1], ["│", null, null, 0]],
+[["│", 2, null, 1], ["M", 1, 4, 1], [" water.py                         ", null, 4, 1], ["│", 2, null, 1], ["│from datetim", null, null, 0]],
+[["│", 2, null, 1], ["─── Staged changes", 5, null, 0], ["                 ", null, null, 0], ["│", 2, null, 1], ["│", null, null, 0]],
+[["│", 2, null, 1], ["                                   ", null, null, 0], ["│", 2, null, 1], ["│", null, null, 0], ["THIRST = {\"m", null, "#5f0000", 0]],
+[["│", 2, null, 1], ["                                   ", null, null, 0], ["│", 2, null, 1], ["│", null, null, 0], ["THIRST = {\"m", null, "#005f00", 0]],
+[["│", 2, null, 1], ["                                   ", null, null, 0], ["│", 2, null, 1], ["│", null, null, 0]],
+[["│", 2, null, 1], ["                                   ", null, null, 0], ["│", 2, null, 1], ["│", null, null, 0]],
+[["│", 2, null, 1], ["                                   ", null, null, 0], ["│", 2, null, 1], ["│def due(plan", null, null, 0]],
+[["│", 2, null, 1], ["                                   ", null, null, 0], ["│", 2, null, 1], ["│", null, null, 0]]
+]}

@@ -1,0 +1,11 @@
+{"rows": [
+[["~ >", 2, null, 0], [" croc send map.png", null, null, 0]],
+[["Sending 'map.png' (87.0 kB)", null, null, 0]],
+[["Code is: ", null, null, 0], ["4821-copper-lantern-north", 3, null, 0]],
+[],
+[["On the other computer run", null, null, 0]],
+[["  ", null, null, 0], ["croc 4821-copper-lantern-north", 6, null, 0]],
+[],
+[["Sending (->192.0.2.14:51820)", null, null, 0]],
+[["map.png ", null, null, 0], ["100% |████████████████████|", 2, null, 0], [" (87 kB)", null, null, 0]]
+]}

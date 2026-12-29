@@ -1,0 +1,9 @@
+{"rows": [
+[["find >", "#87afd7", null, 1], [" ", "#87afd7", null, 0], ["ale", null, null, 1]],
+[["  ", null, null, 0], ["5/14", "#afaf87", null, 0], [" ──────────────────────────────────────────", "#5f5f5f", null, 0]],
+[["▌", "#d7005f", "#303030", 1], [" ", null, "#303030", 0], ["t", "#e4e4e4", "#303030", 1], ["ale", "#afd7af", "#303030", 1], ["s/old-song.txt", "#e4e4e4", "#303030", 1]],
+[["▌", "#303030", null, 0], [" t", null, null, 0], ["ale", "#87af87", null, 0], ["s/lantern-keeper.txt", null, null, 0]],
+[["▌", "#303030", null, 0], [" t", null, null, 0], ["ale", "#87af87", null, 0], ["s/north/the-bear.txt", null, null, 0]],
+[["▌", "#303030", null, 0], [" t", null, null, 0], ["ale", "#87af87", null, 0], ["s/north/winter-road.txt", null, null, 0]],
+[["▌", "#303030", null, 0], [" g", null, null, 0], ["a", "#87af87", null, 0], ["rden/justfi", null, null, 0], ["le", "#87af87", null, 0]]
+]}

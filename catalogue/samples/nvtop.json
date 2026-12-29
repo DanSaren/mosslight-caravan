@@ -1,0 +1,13 @@
+{"rows": [
+[[" Device 0 ", null, null, 1], [" [", null, null, 0], ["Radeon RX 7600", 6, null, 0], ["]", null, null, 0]],
+[[" GPU ", 4, null, 0], [" 2655MHz ", null, null, 0], [" MEM ", 4, null, 0], [" 2250MHz ", null, null, 0], [" TEMP", 4, null, 0], [" 58°C ", null, null, 0], [" POW", 4, null, 0], [" 96W", null, null, 0]],
+[[" GPU[", 2, null, 0], ["||||||||||||      62%", null, null, 0], ["] MEM[", 2, null, 0], ["||||  3.1G/8G", null, null, 0], ["]", 2, null, 0]],
+[["  100│", 8, null, 0], ["                          ", null, null, 0], ["╭─╮", 8, null, 0]],
+[["   75│", 8, null, 0], ["      ╭──╮    ╭───╮      ╭─╯ ╰──╮", 6, null, 0]],
+[["   50│", 8, null, 0], ["  ╭───╯  ╰──╮ │   ╰─╮  ╭─╯      ╰───", 6, null, 0]],
+[["   25│", 8, null, 0], ["──╯         ╰─╯     ╰──╯", 6, null, 0]],
+[["    0│", 8, null, 0], ["────────────────────────────────────────", 3, null, 0]],
+[["   PID USER   GPU   MEM  Command               ", 0, 7, 0]],
+[["  4121 robin  ", null, null, 0], [" 58%", 2, null, 0], ["  2.4G  supertuxkart", null, null, 0]],
+[["  1040 robin  ", null, null, 0], ["  4%", 2, null, 0], ["  310M  labwc", null, null, 0]]
+]}

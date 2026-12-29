@@ -1,0 +1,20 @@
+# Once a month: how many people use each of the wares, and what they think of it.
+name: regard
+on:
+  schedule: [{ cron: "0 5 2 * *" }]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  gather:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    timeout-minutes: 20
+    steps:
+      - run: pacman -Syu --noconfirm git python ffmpeg zstd
+      - uses: actions/checkout@v7
+      - run: tools/gather.py && python3 -I tests/catalogue.py
+      - run: |
+          git config --global --add safe.directory "$PWD"
+          git diff --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qam "What people think of the wares, asked again"
+          git push -q
